@@ -398,9 +398,16 @@ def main():
     if qfile.is_file():
         old = {e["id"]: e for e in json.loads(qfile.read_text(encoding="utf-8"))["queue"]}
     queue = []
+    force = "--force" in sys.argv[1:]
     for n, cat, title, objective, scenes, caption, quiz in L:
         sb = build_storyboard(n, cat, title, objective, scenes, caption, quiz=quiz)
-        (out_dir / f"{sb['queue_id']}.json").write_text(json.dumps(sb, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        path = out_dir / f"{sb['queue_id']}.json"
+        if path.is_file() and not force:
+            # storyboards/ is the source of truth once written (edits from the lesson editor live there)
+            sb = json.loads(path.read_text(encoding="utf-8"))
+            title = sb["title"]
+        else:
+            path.write_text(json.dumps(sb, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         entry = {"id": sb["queue_id"], "series": SERIES[cat], "category": cat, "episode": n, "topic": title, "topic_en": title,
                  "template": sb["template"], "dedupe_key": dedupe_key(title), "status": "pending"}
         if sb["queue_id"] in old:

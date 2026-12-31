@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Infrastructure Engineers - lesson editor</title>
+<style>
+  :root { --bg:#0b1426; --panel:#12203a; --panel2:#182a4a; --border:#263c63; --text:#e8eefb; --muted:#8fa3c7;
+          --cyan:#38bdf8; --yellow:#facc15; --green:#4ade80; --red:#f87171; --orange:#fb923c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI", Inter, system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:10; background:#0d1a31; border-bottom:1px solid var(--border); padding:12px 20px;
+           display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0 12px 0 0; }
+  header h1 span { color:var(--cyan); font-family:Consolas, monospace; }
+  input, textarea, select { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:6px;
+           padding:6px 8px; font:inherit; }
+  textarea { width:100%; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--cyan); border-color:transparent; }
+  button { background:var(--panel2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 12px;
+           cursor:pointer; font:inherit; }
+  button:hover { border-color:var(--cyan); }
+  button.primary { background:var(--cyan); color:#05233a; border-color:var(--cyan); font-weight:600; }
+  button.small { padding:2px 8px; font-size:12px; }
+  .grow { flex:1; }
+  .summary { color:var(--muted); font-size:13px; }
+  main { padding:16px 20px 80px; max-width:1200px; margin:0 auto; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; color:var(--muted); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.04em;
+       padding:8px; border-bottom:1px solid var(--border); }
+  tr.row td { padding:9px 8px; border-bottom:1px solid #1a2b4b; cursor:pointer; }
+  tr.row:hover td { background:#101d36; }
+  tr.row.open td { background:#13233f; }
+  .id { font-family:Consolas, monospace; color:var(--cyan); }
+  .chip { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--border); color:var(--muted); }
+  .chip.edited { color:var(--yellow); border-color:var(--yellow); }
+  .chip.bad { color:var(--red); border-color:var(--red); }
+  .chip.ok { color:var(--green); border-color:var(--green); }
+  .chip.note { color:var(--orange); border-color:var(--orange); }
+  td.detail { padding:0 0 18px; background:#0f1b33; border-bottom:2px solid var(--border); }
+  .lesson { padding:16px 18px; display:grid; gap:14px; }
+  .meta { display:grid; grid-template-columns: 160px 1fr; gap:8px 12px; align-items:start; }
+  .meta label, .field > label { color:var(--muted); font-size:12px; padding-top:7px; }
+  .scene { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 14px; display:grid; gap:8px; }
+  .scene h3 { margin:0; font-size:13px; display:flex; gap:10px; align-items:center; }
+  .scene h3 .type { color:var(--yellow); font-family:Consolas, monospace; }
+  .scene h3 .hint { color:var(--muted); font-weight:400; font-size:12px; }
+  .field { display:grid; grid-template-columns: 140px 1fr; gap:6px 10px; align-items:start; }
+  .field .val { display:grid; gap:6px; }
+  .count { font-size:11px; color:var(--muted); justify-self:end; margin-top:-4px; }
+  .count.over { color:var(--red); font-weight:600; }
+  .sub { border-left:2px solid var(--border); padding-left:10px; display:grid; gap:6px; }
+  .item { display:flex; gap:6px; align-items:start; }
+  .item > .val, .item > input, .item > textarea { flex:1; }
+  .narr textarea { min-height:64px; background:#1b2f52; }
+  .issues { margin:0; padding:8px 12px 8px 28px; background:#2a1620; border:1px solid #6b2a3a; border-radius:8px; color:#fecaca; }
+  .issues:empty { display:none; }
+  .good { color:var(--green); font-size:13px; }
+  .notes textarea { background:#2a2312; border-color:#6b5520; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  #read { display:none; }
+  body.reading #list { display:none; }
+  body.reading #read { display:block; }
+  .read-lesson { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:14px; }
+  .read-lesson h2 { font-size:16px; margin:0 0 8px; }
+  .read-lesson p { margin:6px 0; }
+  .read-lesson .tag { color:var(--muted); font-family:Consolas, monospace; font-size:11px; margin-right:6px; }
+  .toast { position:fixed; bottom:20px; right:20px; background:var(--green); color:#062; padding:10px 16px; border-radius:8px;
+           font-weight:600; display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>PS&gt;</span> AI for Infrastructure Engineers: lessons</h1>
+  <input id="q" placeholder="Search title or text" size="26">
+  <select id="cat"><option value="">All categories</option></select>
+  <button id="toggleRead" title="Show all narration as plain text">Read mode</button>
+  <span class="grow"></span>
+  <span class="summary" id="summary"></span>
+  <button class="primary" id="export">Export changes</button>
+</header>
+<main>
+  <div id="list">
+    <table>
+      <thead><tr><th>#</th><th>Lesson</th><th>Category</th><th>Scenes</th><th>~Length</th><th>State</th><th>Approve</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div id="read"></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = /*__DATA__*/null;
+const KEY = "ai-reels-lesson-edits-v1";
+const ORIG = {}; DATA.lessons.forEach(l => { ORIG[l.queue_id] = JSON.stringify(strip(l)); });
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+saved.lessons = saved.lessons || {}; saved.notes = saved.notes || {}; saved.approved = saved.approved || {};
+const L = DATA.lessons.map(l => saved.lessons[l.queue_id] ? Object.assign(JSON.parse(JSON.stringify(saved.lessons[l.queue_id])), {_status: l._status}) : l);
+const open = new Set();
+const CAT_NAMES = {ai_basics:"AI basics", machine_learning:"Machine learning", generative_ai:"Generative AI",
+  prompt_engineering:"Prompt engineering", rag:"RAG", agents_tools:"Agents and tools", ai_for_infra:"AI for infrastructure",
+  ai_ops_security:"AI security and ops"};
+const HYPE = ["revolutionary","game-changer","game changer","magic","mind-blowing","unbelievable","skyrocket"];
+
+function strip(l) { const c = JSON.parse(JSON.stringify(l)); delete c._status; return c; }
+function edited(l) { return JSON.stringify(strip(l)) !== ORIG[l.queue_id]; }
+function persist() {
+  saved.lessons = {};
+  L.forEach(l => { if (edited(l)) saved.lessons[l.queue_id] = strip(l); });
+  localStorage.setItem(KEY, JSON.stringify(saved));
+  summary();
+}
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null) e.setAttribute(k, v);
+  }
+  kids.flat().forEach(k => e.append(k instanceof Node ? k : document.createTextNode(String(k))));
+  return e;
+}
+const words = s => (s.toLowerCase().match(/[a-z0-9']+/g) || []);
+const wc = s => (s.trim() ? s.trim().split(/\s+/).length : 0);
+
+// ---------------------------------------------------------------- validation (mirrors reels/validate.py)
+function checkSpec(spec, v, label, out, screen) {
+  if (spec && typeof spec === "object") {
+    if (spec.list) {
+      if (!Array.isArray(v)) return out.push(label + ": expected a list");
+      const lo = spec.min || 0, hi = spec.max || 99;
+      if (v.length < lo || v.length > hi) out.push(`${label}: needs ${lo}-${hi} items`);
+      v.forEach((x, i) => checkSpec(spec.list, x, `${label} ${i + 1}`, out, screen));
+      return;
+    }
+    if (spec.object) {
+      for (const [k, s] of Object.entries(spec.object)) {
+        const opt = typeof s === "string" && s.endsWith("?");
+        if (!(k in (v || {}))) { if (!opt) out.push(`${label}: missing ${k}`); continue; }
+        checkSpec(typeof s === "string" ? s.replace(/\?$/, "") : s, v[k], `${label} ${k}`, out, screen);
+      }
+      return;
+    }
+  }
+  const [kind, arg] = String(spec).split(":");
+  if (kind === "text") {
+    const n = parseInt(arg, 10);
+    if (typeof v !== "string" || !v.trim()) return out.push(label + ": empty");
+    if (v.length > n) out.push(`${label}: ${v.length} characters, limit ${n}`);
+    if (/https?:\/\/|www\./i.test(v)) out.push(`${label}: no web addresses on screen`);
+    screen.push([label, v]);
+  } else if (kind === "icon") {
+    if (!DATA.icons.includes(v)) out.push(`${label}: unknown icon`);
+  } else if (kind === "str") {
+    if (typeof v !== "string" || !v.trim()) out.push(label + ": empty");
+  }
+}
+function validate(l) {
+  const out = [], screen = [], narr = [];
+  let total = 0;
+  l.scenes.forEach((s, i) => {
+    const comp = DATA.components[s.type]; const lab = `Scene ${i + 1} (${s.type})`;
+    if (!comp) return out.push(lab + ": unknown type");
+    for (const [k, spec] of Object.entries(comp.required)) {
+      if (!(k in s)) out.push(`${lab}: missing ${k}`); else checkSpec(spec, s[k], `${lab} ${k}`, out, screen);
+    }
+    for (const [k, spec] of Object.entries(comp.optional)) if (k in s) checkSpec(spec, s[k], `${lab} ${k}`, out, screen);
+    const n = wc(s.narration || "");
+    total += n; narr.push([lab, s.narration || ""]);
+    if (!n) out.push(lab + ": narration is empty");
+    if (n > 55) out.push(`${lab}: narration has ${n} words (max 55)`);
+    if (/[<>{}\[\]]/.test(s.narration || "")) out.push(lab + ": narration contains markup characters");
+    if (/https?:\/\/|www\./i.test(s.narration || "")) out.push(lab + ": say 'PowerShell Academy dot com' instead of a web address");
+    const sync = s.sync || [];
+    if (sync.length) {
+      const sp = words(s.narration || ""); let cur = 0;
+      for (const t of sync) {
+        const f = words(t)[0]; const at = f ? sp.indexOf(f, cur) : -1;
+        if (at < 0) { out.push(`${lab}: highlight word "${t}" is not spoken (in order) in the narration`); break; }
+        cur = at + 1;
+      }
+      const items = s.type === "diagram_flow" ? s.nodes : s.type === "steps" ? s.steps : s.type === "code_snippet" ? s.lines : null;
+      if (items && sync.length !== items.length) out.push(`${lab}: needs one highlight word per item (${items.length})`);
+    }
+  });
+  const latin = /\p{Script=Latin}/u;
+  for (const [lab, t] of narr.concat(screen).concat([["Caption", l.facebook.caption]])) {
+    for (const ch of t) if (/\p{L}/u.test(ch) && !latin.test(ch)) { out.push(`${lab}: non-English letter "${ch}"`); break; }
+  }
+  const blob = narr.concat(screen).map(x => x[1]).join(" ").toLowerCase();
+  HYPE.forEach(w => { if (blob.includes(w)) out.push(`Hype word "${w}": say it plainly`); });
+  const est = total / 2.55 + l.scenes.length * 0.8;
+  if (est < 22 || est > 62) out.push(`Estimated length ~${Math.round(est)} s is outside 22-62 s`);
+  const cap = (l.facebook.caption || "").trim();
+  if (!cap) out.push("Caption is empty"); else if (cap.length > 600) out.push(`Caption is ${cap.length} characters (max 600)`);
+  const tags = l.facebook.hashtags || [];
+  if (tags.length < 4 || tags.length > 10 || !tags.every(t => /^#\w+$/u.test(t))) out.push("Hashtags: 4-10 tags like #AI");
+  else if (!tags.includes("#PowerShellAcademy")) out.push("Hashtags must include #PowerShellAcademy");
+  if (!l.title.trim()) out.push("Title is empty");
+  return {issues: out, words: total, est};
+}
+
+// ---------------------------------------------------------------- inputs
+function textInput(obj, key, limit, onChange, multiline) {
+  const v = obj[key] == null ? "" : String(obj[key]);
+  const count = el("div", {class: "count"});
+  const upd = val => { count.textContent = limit ? `${val.length}/${limit}` : `${wc(val)} words`;
+                       count.classList.toggle("over", limit ? val.length > limit : false); };
+  const inp = multiline || (limit && limit > 50) || v.length > 60
+    ? el("textarea", {rows: Math.max(2, v.split("\n").reduce((n, line) => n + Math.max(1, Math.ceil(line.length / 110)), 0))})
+    : el("input", {type: "text"});
+  inp.value = v; upd(v);
+  inp.addEventListener("input", () => { obj[key] = inp.value; upd(inp.value); onChange(); });
+  return el("div", {class: "val"}, inp, count);
+}
+function renderSpec(spec, obj, key, onChange, rerender) {
+  if (spec && typeof spec === "object" && spec.list) {
+    const arr = obj[key]; const box = el("div", {class: "sub"});
+    arr.forEach((_, i) => {
+      const row = el("div", {class: "item"}, renderSpec(spec.list, arr, i, onChange, rerender));
+      if (arr.length > (spec.min || 0)) row.append(el("button", {class: "small", title: "Remove", onclick: () => { arr.splice(i, 1); onChange(); rerender(); }}, "x"));
+      box.append(row);
+    });
+    if (arr.length < (spec.max || 99)) {
+      box.append(el("div", {}, el("button", {class: "small", onclick: () => {
+        arr.push(typeof spec.list === "object" ? blank(spec.list) : ""); onChange(); rerender(); }}, "+ add")));
+    }
+    return box;
+  }
+  if (spec && typeof spec === "object" && spec.object) {
+    const o = obj[key]; const box = el("div", {class: "sub"});
+    for (const [k, s] of Object.entries(spec.object)) {
+      const opt = typeof s === "string" && s.endsWith("?"); const sp = typeof s === "string" ? s.replace(/\?$/, "") : s;
+      if (!(k in o)) {
+        box.append(el("div", {}, el("button", {class: "small", onclick: () => { o[k] = sp === "icon" ? DATA.icons[0] : ""; onChange(); rerender(); }}, "+ " + k)));
+        continue;
+      }
+      const f = el("div", {class: "field"}, el("label", {}, k), renderSpec(sp, o, k, onChange, rerender));
+      if (opt) f.append(el("span"), el("div", {}, el("button", {class: "small", onclick: () => { delete o[k]; onChange(); rerender(); }}, "remove " + k)));
+      box.append(f);
+    }
+    return box;
+  }
+  const [kind, arg] = String(spec).split(":");
+  if (kind === "text") return textInput(obj, key, parseInt(arg, 10), onChange);
+  if (kind === "icon") {
+    const s = el("select", {}, DATA.icons.map(i => el("option", {value: i}, i)));
+    s.value = obj[key]; s.addEventListener("change", () => { obj[key] = s.value; onChange(); });
+    return s;
+  }
+  if (kind === "int") {
+    const [lo, hi] = arg.split("-").map(Number); const s = el("select", {});
+    for (let i = lo; i <= hi; i++) s.append(el("option", {value: i}, key === "answer" ? `${i} (${"ABC"[i - 1] || i})` : i));
+    s.value = obj[key]; s.addEventListener("change", () => { obj[key] = Number(s.value); onChange(); });
+    return s;
+  }
+  return textInput(obj, key, 0, onChange);
+}
+function blank(spec) {
+  if (spec.object) { const o = {}; for (const [k, s] of Object.entries(spec.object)) if (!(typeof s === "string" && s.endsWith("?"))) o[k] = s === "icon" ? DATA.icons[0] : ""; return o; }
+  return "";
+}
+
+// ---------------------------------------------------------------- lesson editor
+function renderLesson(l, refreshRow) {
+  const wrap = el("div", {class: "lesson"});
+  const issuesBox = el("ul", {class: "issues"}); const okBox = el("div", {class: "good"});
+  const change = () => { persist(); const r = validate(l); issuesBox.replaceChildren(...r.issues.map(i => el("li", {}, i)));
+                         okBox.textContent = r.issues.length ? "" : `All checks pass. ${r.words} words, about ${Math.round(r.est)} s.`; refreshRow(); };
+  const rerender = () => { const n = renderLesson(l, refreshRow); wrap.replaceWith(n); };
+
+  const fb = l.facebook;
+  const meta = el("div", {class: "meta"},
+    el("label", {}, "Title"), textInput(l, "title", 44, () => { l.topic = l.title; change(); }),
+    el("label", {}, "Learning objective"), textInput(l, "learning_objective", 0, change, true),
+    el("label", {}, "Facebook caption"), textInput(fb, "caption", 600, change, true),
+  );
+  const tagInp = el("input", {type: "text"}); tagInp.value = fb.hashtags.join(" ");
+  tagInp.addEventListener("input", () => { fb.hashtags = tagInp.value.split(/[\s,]+/).filter(Boolean); change(); });
+  meta.append(el("label", {}, "Hashtags"), tagInp);
+  const notes = el("textarea", {rows: 2, placeholder: "Anything you want changed but would rather not edit yourself (e.g. 'make the analogy simpler')"});
+  notes.value = saved.notes[l.queue_id] || "";
+  notes.addEventListener("input", () => { saved.notes[l.queue_id] = notes.value; if (!notes.value.trim()) delete saved.notes[l.queue_id]; persist(); refreshRow(); });
+  meta.append(el("label", {}, "Notes for Kiro"), el("div", {class: "notes"}, notes));
+  wrap.append(meta);
+
+  l.scenes.forEach((s, i) => {
+    const comp = DATA.components[s.type] || {required: {}, optional: {}, description: ""};
+    const card = el("div", {class: "scene"},
+      el("h3", {}, el("span", {}, `Scene ${i + 1}`), el("span", {class: "type"}, s.type), el("span", {class: "hint"}, comp.description || "")));
+    const nf = el("div", {class: "field narr"}, el("label", {}, "Narration (spoken)"), textInput(s, "narration", 0, change, true));
+    card.append(nf);
+    for (const [k, spec] of Object.entries(comp.required)) card.append(el("div", {class: "field"}, el("label", {}, k), renderSpec(spec, s, k, change, rerender)));
+    for (const [k, spec] of Object.entries(comp.optional)) {
+      if (k in s) {
+        card.append(el("div", {class: "field"}, el("label", {}, k + " (optional)"),
+          el("div", {class: "val"}, renderSpec(spec, s, k, change, rerender),
+             el("div", {}, el("button", {class: "small", onclick: () => { delete s[k]; change(); rerender(); }}, "remove " + k)))));
+      } else {
+        card.append(el("div", {class: "field"}, el("span"), el("div", {}, el("button", {class: "small", onclick: () => {
+          s[k] = typeof spec === "string" && spec.startsWith("icon") ? DATA.icons[0] : ""; change(); rerender(); }}, "+ " + k))));
+      }
+    }
+    if ("sync" in s || ["diagram_flow", "steps", "code_snippet"].includes(s.type)) {
+      const si = el("input", {type: "text", placeholder: "one spoken word per item, in order"});
+      si.value = (s.sync || []).join(", ");
+      si.addEventListener("input", () => { const v = si.value.split(",").map(x => x.trim()).filter(Boolean);
+        if (v.length) s.sync = v; else delete s.sync; change(); });
+      card.append(el("div", {class: "field"}, el("label", {}, "Highlight words"),
+        el("div", {class: "val"}, si, el("div", {class: "count"}, "Each item lights up when this word is spoken"))));
+    }
+    wrap.append(card);
+  });
+  const tools = el("div", {class: "tools"}, okBox, el("span", {class: "grow"}),
+    el("button", {onclick: () => { if (!confirm(`Discard your edits to ${l.queue_id}?`)) return;
+      const o = JSON.parse(ORIG[l.queue_id]); o._status = l._status; L[L.indexOf(l)] = o; persist(); draw(); }}, "Undo my edits to this lesson"));
+  wrap.append(issuesBox, tools);
+  setTimeout(change, 0);
+  return wrap;
+}
+
+// ---------------------------------------------------------------- list
+function stateChips(l) {
+  const r = validate(l); const c = [];
+  if (r.issues.length) c.push(el("span", {class: "chip bad"}, `${r.issues.length} issue${r.issues.length > 1 ? "s" : ""}`));
+  if (edited(l)) c.push(el("span", {class: "chip edited"}, "edited"));
+  if (saved.notes[l.queue_id]) c.push(el("span", {class: "chip note"}, "note"));
+  if (l._status && l._status !== "pending") c.push(el("span", {class: "chip"}, l._status));
+  if (!c.length) c.push(el("span", {class: "chip ok"}, "ok"));
+  return c;
+}
+function draw() {
+  const q = document.getElementById("q").value.toLowerCase(); const cat = document.getElementById("cat").value;
+  const tb = document.getElementById("rows"); tb.replaceChildren();
+  L.forEach(l => {
+    if (cat && l.category !== cat) return;
+    if (q && !JSON.stringify(l).toLowerCase().includes(q)) return;
+    const r = validate(l);
+    const stateTd = el("td", {}, stateChips(l)); const lenTd = el("td", {}, `${Math.round(r.est)} s`);
+    const ap = el("input", {type: "checkbox", title: "I approve this lesson"}); ap.checked = !!saved.approved[l.queue_id];
+    ap.addEventListener("click", e => e.stopPropagation());
+    ap.addEventListener("change", () => { if (ap.checked) saved.approved[l.queue_id] = true; else delete saved.approved[l.queue_id]; persist(); });
+    const titleTd = el("td", {}, l.title);
+    const row = el("tr", {class: "row" + (open.has(l.queue_id) ? " open" : "")},
+      el("td", {class: "id"}, l.queue_id), titleTd, el("td", {}, CAT_NAMES[l.category] || l.category),
+      el("td", {}, l.scenes.length), lenTd, stateTd, el("td", {}, ap));
+    row.addEventListener("click", () => { open.has(l.queue_id) ? open.delete(l.queue_id) : open.add(l.queue_id); draw(); });
+    tb.append(row);
+    if (open.has(l.queue_id)) {
+      const refresh = () => { const rr = validate(l); stateTd.replaceChildren(...stateChips(l)); lenTd.textContent = `${Math.round(rr.est)} s`; titleTd.textContent = l.title; };
+      tb.append(el("tr", {}, el("td", {class: "detail", colspan: 7}, renderLesson(l, refresh))));
+    }
+  });
+  drawRead(); summary();
+}
+function drawRead() {
+  const box = document.getElementById("read"); box.replaceChildren();
+  L.forEach(l => box.append(el("div", {class: "read-lesson"},
+    el("h2", {}, el("span", {class: "id"}, l.queue_id + "  "), l.title),
+    l.scenes.map(s => el("p", {}, el("span", {class: "tag"}, s.type), s.narration)))));
+}
+function summary() {
+  const ed = L.filter(edited).length, bad = L.filter(l => validate(l).issues.length).length;
+  document.getElementById("summary").textContent =
+    `${L.length} lessons | ${ed} edited | ${Object.keys(saved.notes).length} notes | ${Object.keys(saved.approved).length} approved | ${bad} with issues`;
+}
+function toast(t) { const e = document.getElementById("toast"); e.textContent = t; e.style.display = "block"; setTimeout(() => e.style.display = "none", 3500); }
+
+document.getElementById("q").addEventListener("input", draw);
+document.getElementById("cat").addEventListener("change", draw);
+[...new Set(L.map(l => l.category))].forEach(c => document.getElementById("cat").append(el("option", {value: c}, CAT_NAMES[c] || c)));
+document.getElementById("toggleRead").addEventListener("click", () => {
+  document.body.classList.toggle("reading");
+  document.getElementById("toggleRead").textContent = document.body.classList.contains("reading") ? "Edit mode" : "Read mode";
+});
+document.getElementById("export").addEventListener("click", () => {
+  const bad = L.filter(l => edited(l) && validate(l).issues.length).map(l => l.queue_id);
+  if (bad.length && !confirm(`These edited lessons still have issues: ${bad.join(", ")}.\nExport anyway? (Kiro will fix them.)`)) return;
+  const payload = {format: "ai-reels-edits/1", exported_at: new Date().toISOString(),
+    lessons: L.filter(edited).map(strip), notes: saved.notes, approved: Object.keys(saved.approved).sort()};
+  const a = el("a", {href: URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"})), download: "lesson_edits.json"});
+  document.body.append(a); a.click(); a.remove();
+  toast(`Exported ${payload.lessons.length} edited lessons, ${Object.keys(payload.notes).length} notes, ${payload.approved.length} approvals`);
+});
+draw();
+</script>
+</body>
+</html>
