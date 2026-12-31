@@ -1,7 +1,7 @@
 """Per-scene narration, exact durations and the audio-driven timeline.
 
 Outputs (in the build dir):
-  audio/scene_001.wav ...   lead-in silence + speech + pause, mono 24 kHz PCM
+  audio/scene_001.wav ...   lead-in silence + speech + pause, mono 44.1 kHz PCM
   narration.wav             all scenes concatenated
   timeline.json             per-scene start / speech_start / speech_end / end, word times, beats
 Durations are measured from the actual samples, never estimated.
@@ -21,7 +21,11 @@ import soundfile as sf
 from .config import ROOT, load_config, write_json
 from .tts import get_provider
 
-SR = 24000
+SR = 44100                  # keep ElevenLabs' full quality (it delivers 44.1 kHz)
+# Final voice mastering, used by the merge step and the voice samples:
+# remove rumble, gentle compression so quiet words carry, then loudness to -14 LUFS (typical for Reels).
+MASTER_FILTER = ("highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,"
+                 "loudnorm=I=-14:TP=-1.0:LRA=7")
 SILENCE_THRESHOLD = 0.006   # amplitude below which edges are trimmed
 KEEP_EDGE = 0.04            # seconds of natural silence kept after trimming
 PRONUNCIATION_FILE = ROOT / "config" / "pronunciation.json"
@@ -128,16 +132,18 @@ def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
     default_pause = float(cfg["tts"]["default_pause_seconds"])
     log(f"TTS provider: {provider.name} | speed {speed}")
 
-    def synth(text: str, tag: str):
+    texts = [speakable(s["narration"]) for s in storyboard["scenes"]]
+
+    def synth(text: str, tag: str, prev: str = "", nxt: str = ""):
         """Cached synthesis -> (trimmed mono samples, words relative to the trimmed start)."""
-        key = hashlib.sha256((provider.fingerprint(speed) + "|" + text).encode("utf-8")).hexdigest()[:16]
+        key = hashlib.sha256((provider.fingerprint(speed) + "|" + prev + "|" + text + "|" + nxt).encode("utf-8")).hexdigest()[:16]
         raw = cache / f"{key}.{provider.extension}"
         words_file = cache / f"{key}.words.json"
         if raw.is_file() and words_file.is_file():
             words = json.loads(words_file.read_text(encoding="utf-8"))
             log(f"  {tag:<26} cached")
         else:
-            words = provider.synthesize(text, raw, speed).words
+            words = provider.synthesize(text, raw, speed, previous_text=prev, next_text=nxt).words
             write_json(words_file, words)
             log(f"  {tag:<26} synthesized")
         tmp = adir / f"_{key}.wav"
@@ -149,8 +155,9 @@ def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
 
     timeline, parts, cursor = [], [], 0.0
     for n, scene in enumerate(storyboard["scenes"], 1):
-        text = speakable(scene["narration"])
-        speech, words = synth(text, f"scene {n:02d} {scene['id']}")
+        text = texts[n - 1]
+        speech, words = synth(text, f"scene {n:02d} {scene['id']}",
+                              prev=" ".join(texts[:n - 1]), nxt=" ".join(texts[n:]))
         words_abs = [{"text": w["text"], "start": cursor + lead + w["start"], "end": cursor + lead + w["end"]}
                      for w in words]
         pause = float(scene.get("pause_after", default_pause))

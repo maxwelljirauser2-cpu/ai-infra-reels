@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 from .config import BUILD_DIR, ROOT, load_config, load_json, write_json
-from .narration import build_narration
+from .narration import MASTER_FILTER, build_narration
 from .validate import validate_storyboard
 
 FINAL = "final.mp4"
@@ -81,7 +81,7 @@ def step_merge(sb, out):
     vcodec = ["-c:v", "copy"] if copy else ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio),
            "-map", "0:v:0", "-map", "1:a:0", *vcodec,
-           "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,apad", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+           "-af", MASTER_FILTER + ",apad", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
            "-t", f"{vdur:.3f}", "-movflags", "+faststart", str(out / FINAL)]
     subprocess.run(cmd, check=True)
     print(f"Merged ({'stream copy' if copy else 're-encode'}): {out / FINAL}")

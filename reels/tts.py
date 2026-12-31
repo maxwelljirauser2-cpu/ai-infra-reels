@@ -36,13 +36,16 @@ class TTSProvider(ABC):
         return f"{self.name}|{speed}|" + "|".join(f"{k}={v}" for k, v in sorted(self.cfg.items()) if k != "cost")
 
     @abstractmethod
-    def synthesize(self, text: str, out_path: Path, speed: float) -> Synth: ...
+    def synthesize(self, text: str, out_path: Path, speed: float, previous_text: str = "",
+                   next_text: str = "") -> Synth:
+        """previous_text / next_text: the narration around this part, so providers that support it
+        keep one continuous intonation across scenes (not spoken, only used as context)."""
 
 
 class EdgeTTS(TTSProvider):
     name = "edge"
 
-    def synthesize(self, text, out_path, speed):
+    def synthesize(self, text, out_path, speed, previous_text="", next_text=""):
         import edge_tts
         rate = f"{round((speed - 1) * 100):+d}%"
         words: list = []
@@ -79,22 +82,36 @@ class ElevenLabsTTS(TTSProvider):
             raise RuntimeError(f"Set {self.cfg['voice_id_env']} (the Voice ID of your cloned voice).")
         return v
 
-    def fingerprint(self, speed):
-        # the voice id is part of the cache key, so changing the voice never reuses old audio
-        vid = os.environ.get(self.cfg["voice_id_env"], "").strip()
-        return super().fingerprint(speed) + f"|voice={vid}|model={os.environ.get('REELS_ELEVEN_MODEL') or self.cfg['model_id']}"
+    def _settings(self, speed):
+        """Voice settings from config; REELS_ELEVEN_STABILITY / _STYLE / _SIMILARITY override them (for samples)."""
+        def num(env, key, default):
+            v = os.environ.get(env, "").strip()
+            return float(v) if v else float(self.cfg.get(key, default))
+        return {"stability": num("REELS_ELEVEN_STABILITY", "stability", 0.5),
+                "similarity_boost": num("REELS_ELEVEN_SIMILARITY", "similarity_boost", 0.8),
+                "style": num("REELS_ELEVEN_STYLE", "style", 0.0), "use_speaker_boost": True,
+                "speed": max(0.7, min(1.2, speed))}
 
-    def synthesize(self, text, out_path, speed):
+    def fingerprint(self, speed):
+        # voice id, model and the effective settings are all in the cache key, so a change never reuses old audio
+        vid = os.environ.get(self.cfg["voice_id_env"], "").strip()
+        s = self._settings(speed)
+        return (f"elevenlabs|voice={vid}|model={os.environ.get('REELS_ELEVEN_MODEL') or self.cfg['model_id']}|"
+                + "|".join(f"{k}={v}" for k, v in sorted(s.items())) + "|stitch=1")
+
+    def synthesize(self, text, out_path, speed, previous_text="", next_text=""):
         import requests
         key = os.environ.get(self.cfg["api_key_env"], "").strip()
         if not key:
             raise RuntimeError(f"Set {self.cfg['api_key_env']}.")
         voice = self._voice_id()
         model = os.environ.get("REELS_ELEVEN_MODEL") or self.cfg["model_id"]
-        settings = {"stability": self.cfg.get("stability", 0.5), "similarity_boost": self.cfg.get("similarity_boost", 0.8),
-                    "style": self.cfg.get("style", 0.0), "use_speaker_boost": True,
-                    "speed": max(0.7, min(1.2, speed))}
-        body = {"text": text, "model_id": model, "voice_settings": settings}
+        body = {"text": text, "model_id": model, "voice_settings": self._settings(speed)}
+        # Request stitching: the surrounding narration keeps one natural flow across scenes.
+        if previous_text:
+            body["previous_text"] = previous_text[-1000:]
+        if next_text:
+            body["next_text"] = next_text[:1000]
         url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps"
         r = None
         for attempt in range(4):

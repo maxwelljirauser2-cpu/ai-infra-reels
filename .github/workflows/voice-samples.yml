@@ -1,64 +1,70 @@
 name: AI Infra - Voice Samples
-# Speaks one short lesson excerpt in your ElevenLabs cloned voice with three stability settings,
-# and uploads the clips as one artifact to listen to. Uses secrets ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.
-# Cost: 3 clips of about 330 characters, roughly 1,000 ElevenLabs credits in total.
+# Speaks a whole lesson (default AI001) in your ElevenLabs cloned voice through the real narration code
+# (scene stitching + final loudness), once per voice setting, and uploads the MP3s to listen to.
+# Uses secrets ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID. Cost: about 600 credits per variant.
 on:
   workflow_dispatch:
     inputs:
-      model:
-        description: "ElevenLabs model"
-        default: "eleven_multilingual_v2"
-      speed:
-        description: "Speaking speed (0.7-1.2)"
-        default: "1.0"
+      lesson:
+        description: "Lesson to speak, e.g. AI001"
+        default: "AI001"
+      variants:
+        description: "name:stability:style, comma separated"
+        default: "C_steady:0.7:0.0,D_natural:0.55:0.15,E_lively:0.45:0.3"
 permissions:
   contents: read
 jobs:
   samples:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       PYTHONIOENCODING: "utf-8"
+      PYTHONPATH: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
       - name: Install
-        run: pip install -q requests
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg libsndfile1
+          pip install -q -r requirements-ci.txt
       - name: Make samples
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          MODEL: ${{ inputs.model }}
-          SPEED: ${{ inputs.speed }}
+          REELS_TTS_PROVIDER: elevenlabs
+          LESSON: ${{ inputs.lesson }}
+          VARIANTS: ${{ inputs.variants }}
         run: |
           python - <<'PY'
-          import base64, os, pathlib, requests
-          key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
-          voice = os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
-          if not key or not voice:
-              raise SystemExit("Secrets ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID are both required")
+          import os, re, subprocess, pathlib
+          from reels.config import ROOT, load_json
+          from reels.narration import MASTER_FILTER, build_narration
+          lesson = os.environ["LESSON"].strip().upper()
+          if not re.fullmatch(r"AI\d{3}", lesson):
+              raise SystemExit("lesson must look like AI001")
+          sb = load_json(ROOT / "storyboards" / f"{lesson}.json")
           out = pathlib.Path("samples"); out.mkdir()
-          text = ("You use AI every day, maybe without noticing. So what actually is it? "
-                  "Artificial intelligence is software that does tasks we usually think need human judgment. "
-                  "Most modern AI follows one pattern. It takes in data, a model finds patterns in that data, "
-                  "and then it gives you a prediction. Follow PowerShell Academy for a new AI lesson every day.")
-          (out / "TEXT.txt").write_text(text + "\n", encoding="utf-8")
-          for name, stab in [("A_expressive", 0.3), ("B_balanced", 0.5), ("C_steady", 0.7)]:
-              r = requests.post(
-                  f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
-                  headers={"xi-api-key": key}, params={"output_format": "mp3_44100_128"},
-                  json={"text": text, "model_id": os.environ["MODEL"],
-                        "voice_settings": {"stability": stab, "similarity_boost": 0.8, "style": 0.0,
-                                           "use_speaker_boost": True, "speed": float(os.environ["SPEED"])}},
-                  timeout=180)
-              if r.status_code >= 400:
-                  print(f"{name}: HTTP {r.status_code} {r.text[:300]}")
+          (out / "TEXT.txt").write_text("\n\n".join(s["narration"] for s in sb["scenes"]) + "\n", encoding="utf-8")
+          made = 0
+          for v in [x.strip() for x in os.environ["VARIANTS"].split(",") if x.strip()]:
+              name, stab, style = v.split(":")
+              os.environ["REELS_ELEVEN_STABILITY"], os.environ["REELS_ELEVEN_STYLE"] = stab, style
+              work = pathlib.Path("work") / name
+              try:
+                  build_narration(sb, work)
+              except Exception as e:
+                  print(f"{name}: {e}")
                   continue
-              (out / f"{name}_stability{stab}.mp3").write_bytes(base64.b64decode(r.json()["audio_base64"]))
-              print("made", name)
-          if not list(out.glob("*.mp3")):
+              mp3 = out / f"{lesson}_{name}_stability{stab}_style{style}.mp3"
+              subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / "narration.wav"),
+                              "-af", MASTER_FILTER, "-ar", "44100", "-ac", "2", "-b:a", "192k", str(mp3)], check=True)
+              print("made", mp3.name)
+              made += 1
+          if not made:
               raise SystemExit("No sample could be made. See the messages above.")
           PY
           ls -la samples
