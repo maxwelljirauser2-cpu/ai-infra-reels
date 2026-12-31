@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI016",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 16,
+  "topic": "Classification vs regression",
+  "title": "Classification vs regression",
+  "learning_objective": "Tell category prediction from number prediction.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Classification or regression?",
+      "subtitle": "Pick a category or predict a number",
+      "icon": "chart",
+      "narration": "Two common prediction jobs sound similar, but they answer different questions."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Classification",
+      "definition": "Predicts a category, such as spam or not spam.",
+      "narration": "Classification predicts a category. For example, is this email spam, or not?",
+      "icon": "tag"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "Classification",
+        "points": [
+          "Predicts a category",
+          "Spam or not spam",
+          "Alert or no alert"
+        ]
+      },
+      "bottom": {
+        "title": "Regression",
+        "points": [
+          "Predicts a number",
+          "Disk usage next week",
+          "Response time in ms"
+        ]
+      },
+      "narration": "Regression predicts a number instead. For example, how full will this disk be next week? A category means classification. A number means regression."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "A category is classification. A number is regression.",
+      "icon": "bulb",
+      "narration": "Remember, a category is classification, and a number is regression."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+    }
+  ],
+  "facebook": {
+    "caption": "Classification predicts a category. Regression predicts a number. Which one is your problem?\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI009",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 9,
+  "topic": "Garbage in, garbage out",
+  "title": "Garbage in, garbage out",
+  "learning_objective": "Data quality sets the ceiling for a model.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Garbage in, garbage out",
+      "subtitle": "Data quality decides the result",
+      "icon": "database",
+      "narration": "Your model gives strange answers. Before you blame the model, look at what you fed it."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Training data",
+      "definition": "The examples a model learns from. Its quality sets the limit.",
+      "narration": "A model only knows what its training data shows it. If the data is wrong, biased, or incomplete, the model learns that too.",
+      "icon": "database"
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "steps": [
+        "Is it accurate?",
+        "Is it complete?",
+        "Does it match real use?"
+      ],
+      "narration": "Before you train, ask three questions. Is the data accurate? Is it complete? And does it match what the model will see in production?",
+      "sync": [
+        "accurate",
+        "complete",
+        "production"
+      ],
+      "title": "Check your data"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Check the data first, before you blame the model.",
+      "icon": "bulb",
+      "narration": "Remember, check the data first, before you blame the model."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "Garbage in, garbage out. Three questions to ask about your data before you train anything.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI017",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 17,
+  "topic": "Overfitting",
+  "title": "Overfitting",
+  "learning_objective": "Explain overfitting and why testing on unseen data matters.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What is overfitting?",
+      "subtitle": "Great in training, poor in real life",
+      "icon": "chart",
+      "narration": "A model scores ninety-nine percent in testing, then fails in production. Why?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Overfitting",
+      "definition": "The model memorizes training data instead of learning the pattern.",
+      "narration": "Overfitting is when a model memorizes its training examples, instead of learning the general pattern. It looks great in training, then fails on new data.",
+      "icon": "chart"
+    },
+    {
+      "id": "analogy",
+      "type": "analogy",
+      "like": {
+        "title": "Memorizing answers",
+        "text": "Aces last year's exam only",
+        "icon": "doc"
+      },
+      "is": {
+        "title": "Overfit model",
+        "text": "Perfect on old data, poor on new",
+        "icon": "brain"
+      },
+      "narration": "It is like a student who memorizes last year's exam answers. They ace the practice paper, but struggle when the questions change."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Judge a model on data it has never seen.",
+      "icon": "bulb",
+      "narration": "Remember, always judge a model on data it has never seen."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "Overfitting: a model that memorizes instead of learning. Always test on data it has never seen.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI018",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 18,
+  "topic": "Train, validate, test",
+  "title": "Train, validate, test",
+  "learning_objective": "Explain the three data splits.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Train, validate, test",
+      "subtitle": "Three splits of your data",
+      "icon": "chart",
+      "narration": "How do you know a model really works? You split your data into three parts."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Data split",
+      "definition": "Separate data for learning, tuning, and final checking.",
+      "narration": "Each part of the split has a different job, and mixing them up gives you scores you cannot trust.",
+      "icon": "database"
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "steps": [
+        "Train: the model learns",
+        "Validate: tune the settings",
+        "Test: one honest score"
+      ],
+      "narration": "First, the training set is where the model learns. Next, the validation set helps you tune settings. Finally, the test set gives one honest score, so keep it untouched until the end.",
+      "sync": [
+        "training",
+        "validation",
+        "test"
+      ],
+      "title": "Three jobs"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Never test a model on the data it trained on.",
+      "icon": "bulb",
+      "narration": "Remember, never test a model on the data it trained on."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "Train, validate, test. Three data splits, three jobs. Keep the test set untouched until the end.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

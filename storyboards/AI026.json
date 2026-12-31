@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI026",
+  "category": "generative_ai",
+  "template": "concept_lesson",
+  "episode": 26,
+  "topic": "Context window",
+  "title": "Context window",
+  "learning_objective": "Explain the context window as the limit of what the model can see.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Context window",
+      "subtitle": "A model's working space",
+      "icon": "doc",
+      "narration": "You paste a long log into a chatbot, and it forgets the start. Why?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Context window",
+      "definition": "The most tokens a model can consider at one time.",
+      "narration": "The context window is the maximum number of tokens a model can look at in one go. It covers your prompt, and its reply.",
+      "icon": "doc"
+    },
+    {
+      "id": "analogy",
+      "type": "analogy",
+      "like": {
+        "title": "Whiteboard",
+        "text": "Only so much fits on it",
+        "icon": "doc"
+      },
+      "is": {
+        "title": "Context window",
+        "text": "Prompt and reply share the space",
+        "icon": "brain"
+      },
+      "narration": "Think of a whiteboard. Only so much fits. When it is full, older text has to go, and the model can no longer see it."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "If it is not in the context window, the model cannot see it.",
+      "icon": "bulb",
+      "narration": "Remember, if something is not in the context window, the model cannot see it."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "Context window: the most text a model can see at once. Long logs may not fit.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

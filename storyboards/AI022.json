@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI022",
+  "category": "machine_learning",
+  "template": "quiz_lesson",
+  "episode": 22,
+  "topic": "Quiz: learning types",
+  "title": "Quiz: learning types",
+  "learning_objective": "Check which learning type fits unlabeled data.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Quick quiz: learning types",
+      "subtitle": "Test yourself in 20 seconds",
+      "icon": "bulb",
+      "narration": "Quick quiz time. Think about the data you have."
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "question": "You have logs with no labels. Which fits?",
+      "options": [
+        "Supervised learning",
+        "Unsupervised learning",
+        "Reinforcement learning"
+      ],
+      "answer": 2,
+      "narration": "You have thousands of log lines and no labels. Which kind of learning fits best? Supervised, unsupervised, or reinforcement? Here is the answer: unsupervised, because there are no labels to learn from.",
+      "sync": [
+        "answer"
+      ]
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Labels",
+      "definition": "The known right answers attached to examples.",
+      "narration": "Supervised learning needs labels. Unsupervised learning does not, so it can group or flag data on its own.",
+      "icon": "tag"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Labels mean supervised. No labels means unsupervised.",
+      "icon": "bulb",
+      "narration": "Remember, labels mean supervised, and no labels means unsupervised."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "Quick quiz: thousands of unlabeled logs. Which type of learning fits? Answer in the comments.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

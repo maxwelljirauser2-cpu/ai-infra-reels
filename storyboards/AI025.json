@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI025",
+  "category": "generative_ai",
+  "template": "concept_lesson",
+  "episode": 25,
+  "topic": "Tokens",
+  "title": "Tokens",
+  "learning_objective": "Explain tokens as the unit models read and bill by.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What is a token?",
+      "subtitle": "How models read text",
+      "icon": "tag",
+      "narration": "Models do not read words the way you do. They read tokens."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Token",
+      "definition": "A small chunk of text, often a word or part of one.",
+      "narration": "A token is a small chunk of text, often a word or part of a word. Models read and write one token at a time.",
+      "icon": "tag"
+    },
+    {
+      "id": "big_number",
+      "type": "big_number",
+      "value": "~4 letters",
+      "label": "A rough English token length, as a rule of thumb",
+      "narration": "As a rough rule of thumb, one token is about four English letters. Providers set limits, and bill, by tokens, not by words.",
+      "icon": "tag"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Tokens are what models read, limit, and are billed by.",
+      "icon": "bulb",
+      "narration": "Remember, tokens are what models read, what limits apply to, and what you are billed by."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "A token is a chunk of text, roughly four English letters. Limits and bills are counted in tokens.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

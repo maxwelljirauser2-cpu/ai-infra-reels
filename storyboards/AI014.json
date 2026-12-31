@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI014",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 14,
+  "topic": "Unsupervised learning",
+  "title": "Unsupervised learning",
+  "learning_objective": "Explain finding structure without labels.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Unsupervised learning",
+      "subtitle": "Finding structure without labels",
+      "icon": "search",
+      "narration": "What if you have thousands of log lines, and nobody has labeled them?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Unsupervised learning",
+      "definition": "Finding patterns in data that has no labels.",
+      "narration": "In unsupervised learning, there are no labels. The model looks at raw data and finds structure on its own.",
+      "icon": "search"
+    },
+    {
+      "id": "analogy",
+      "type": "analogy",
+      "like": {
+        "title": "Sorting loose cables",
+        "text": "Group similar ones, no labels needed",
+        "icon": "gear"
+      },
+      "is": {
+        "title": "Clustering",
+        "text": "The model groups similar data points",
+        "icon": "chart"
+      },
+      "narration": "It is like sorting a pile of unlabeled cables by length and type. You group similar things together. In machine learning, this is called clustering."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "No labels? A model can still group similar things.",
+      "icon": "bulb",
+      "narration": "Remember, without labels, a model can still find groups of similar things."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "No labels, no problem. Unsupervised learning finds groups in raw data, such as similar log lines.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

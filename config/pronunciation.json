@@ -1,0 +1,25 @@
+{
+  "note": "Spoken-form overrides for the TTS voice. Keys are words as written in storyboards (shown on screen); values are what the voice is given. Whole words only, case-sensitive. Adjust after listening.",
+  "words": {
+    "LLM": "L L M",
+    "LLMs": "L L Ms",
+    "GenAI": "Gen A I",
+    "AIOps": "A I Ops",
+    "MLOps": "M L Ops",
+    "GPU": "G P U",
+    "GPUs": "G P Us",
+    "CPU": "C P U",
+    "RLHF": "R L H F",
+    "NLP": "N L P",
+    "API": "A P I",
+    "APIs": "A P Is",
+    "SQL": "S Q L",
+    "YAML": "yam-ul",
+    "JSON": "jay-son",
+    "LangChain": "Lang Chain",
+    "PowerShell": "Power Shell",
+    "kubectl": "kube control",
+    "IaC": "I A C",
+    "CI/CD": "C I C D"
+  }
+}

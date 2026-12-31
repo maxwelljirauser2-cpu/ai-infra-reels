@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI015",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 15,
+  "topic": "Reinforcement learning",
+  "title": "Reinforcement learning",
+  "learning_objective": "Explain learning by trial and reward.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Reinforcement learning",
+      "subtitle": "Learning by trial and reward",
+      "icon": "bolt",
+      "narration": "How do you teach a program to play a game, when nobody can label every move?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Reinforcement learning",
+      "definition": "An agent learns by trying actions and earning rewards.",
+      "narration": "In reinforcement learning, an agent tries actions in an environment. Good results earn a reward, so it improves with practice.",
+      "icon": "bolt"
+    },
+    {
+      "id": "diagram_flow",
+      "type": "diagram_flow",
+      "nodes": [
+        {
+          "label": "Agent",
+          "icon": "brain",
+          "note": "Picks an action"
+        },
+        {
+          "label": "Environment",
+          "icon": "server",
+          "note": "Responds"
+        },
+        {
+          "label": "Reward",
+          "icon": "check",
+          "note": "Good or bad"
+        }
+      ],
+      "narration": "The agent takes an action. The environment responds. And a reward tells the agent how well it did. Then the loop repeats.",
+      "sync": [
+        "agent",
+        "environment",
+        "reward"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Reinforcement learning improves through rewards, not labels.",
+      "icon": "bulb",
+      "narration": "Remember, reinforcement learning improves through rewards, not labels."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+    }
+  ],
+  "facebook": {
+    "caption": "Reinforcement learning: try, get a reward, improve. No labels needed.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

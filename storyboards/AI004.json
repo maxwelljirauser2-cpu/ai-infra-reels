@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI004",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 4,
+  "topic": "Training vs inference",
+  "title": "Training vs inference",
+  "learning_objective": "Separate the heavy one-time training from per-request inference.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Training vs inference",
+      "subtitle": "Two very different workloads",
+      "icon": "gear",
+      "narration": "When people say AI is expensive, which part do they mean? Training, or inference?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Inference",
+      "definition": "Using an already trained model to answer new inputs.",
+      "narration": "Training is when a model learns from lots of data. Inference is when you use the finished model to answer a new input.",
+      "icon": "bolt"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "Training",
+        "points": [
+          "Learns from data",
+          "Heavy compute",
+          "Done once in a while"
+        ]
+      },
+      "bottom": {
+        "title": "Inference",
+        "points": [
+          "Uses the trained model",
+          "Runs on every request",
+          "Runs all day"
+        ]
+      },
+      "narration": "Training is rare, needs heavy compute, and produces the model. Inference happens on every request, and it is what your users actually hit."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Train once, then run inference again and again.",
+      "icon": "bulb",
+      "narration": "Remember, you train once, then you run inference again and again."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+    }
+  ],
+  "facebook": {
+    "caption": "Training builds the model. Inference uses it. Different workloads, different infrastructure needs.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

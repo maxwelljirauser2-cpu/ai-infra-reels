@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI012",
+  "category": "ai_basics",
+  "template": "quiz_lesson",
+  "episode": 12,
+  "topic": "Quiz: AI, ML, DL",
+  "title": "Quiz: AI, ML, DL",
+  "learning_objective": "Check the AI, ML, deep learning nesting.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Quick quiz: AI levels",
+      "subtitle": "Test yourself in 20 seconds",
+      "icon": "bulb",
+      "narration": "Quick quiz time. One question, three options."
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "question": "Which one sits inside machine learning?",
+      "options": [
+        "Artificial intelligence",
+        "Deep learning",
+        "Spreadsheet formulas"
+      ],
+      "answer": 2,
+      "narration": "Which of these sits inside machine learning? Artificial intelligence, deep learning, or spreadsheet formulas? Think for a moment. Here is the answer: deep learning.",
+      "sync": [
+        "answer"
+      ]
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Deep learning",
+      "definition": "Machine learning that uses neural networks with many layers.",
+      "narration": "Deep learning is machine learning that uses neural networks with many layers. So it sits inside machine learning, which sits inside AI.",
+      "icon": "network"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "AI contains ML, and ML contains deep learning.",
+      "icon": "bulb",
+      "narration": "So the order is AI, then machine learning, then deep learning."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+    }
+  ],
+  "facebook": {
+    "caption": "Quick quiz: which one sits inside machine learning? Answer in the comments, then watch to check.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI028",
+  "category": "generative_ai",
+  "template": "concept_lesson",
+  "episode": 28,
+  "topic": "Temperature",
+  "title": "Temperature",
+  "learning_objective": "Explain temperature as a randomness setting.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What is temperature?",
+      "subtitle": "A dial for randomness",
+      "icon": "gear",
+      "narration": "Ask the same question twice, and you may get two different answers. Temperature is one reason."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Temperature",
+      "definition": "A setting that controls how random the output is.",
+      "narration": "Temperature is a setting that controls how random the model's choices are.",
+      "icon": "gear"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "Low temperature",
+        "points": [
+          "More consistent answers",
+          "Sticks to likely tokens",
+          "Good for scripts"
+        ]
+      },
+      "bottom": {
+        "title": "High temperature",
+        "points": [
+          "More varied wording",
+          "Takes more chances",
+          "More risk of errors"
+        ]
+      },
+      "narration": "At low temperature, the model sticks to the most likely tokens, so answers are consistent. That suits scripts and configs. At high temperature, it takes more chances, which helps brainstorming, but errors are more likely."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Low temperature for precision. Higher for ideas.",
+      "icon": "bulb",
+      "narration": "Remember, use low temperature for precision, and higher temperature for ideas."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+    }
+  ],
+  "facebook": {
+    "caption": "Temperature controls randomness. Low for scripts and configs, higher for brainstorming.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

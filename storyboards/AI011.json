@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI011",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 11,
+  "topic": "Why GPUs",
+  "title": "Why GPUs",
+  "learning_objective": "Explain why neural networks run on GPUs.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Why does AI need GPUs?",
+      "subtitle": "Parallel math at scale",
+      "icon": "chip",
+      "narration": "Why do AI servers need GPUs, when your CPUs are already fast?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "GPU",
+      "definition": "A chip built to do many simple calculations at once.",
+      "narration": "A GPU, or graphics processing unit, is built to do thousands of simple calculations at the same time.",
+      "icon": "chip"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "CPU",
+        "points": [
+          "Few powerful cores",
+          "Good at varied tasks",
+          "Runs your OS"
+        ]
+      },
+      "bottom": {
+        "title": "GPU",
+        "points": [
+          "Thousands of small cores",
+          "Good at matrix math",
+          "Trains and runs models"
+        ]
+      },
+      "narration": "A CPU has a few powerful cores, and handles varied work. A GPU has thousands of small cores, which suit the matrix math inside neural networks."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Neural networks are mostly matrix math, and GPUs do it in parallel.",
+      "icon": "bulb",
+      "narration": "Remember, neural networks are mostly matrix math, and GPUs do that math in parallel."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+    }
+  ],
+  "facebook": {
+    "caption": "CPU for varied work. GPU for massive parallel math. That is why AI servers have GPUs.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

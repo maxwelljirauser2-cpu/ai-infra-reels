@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI008",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 8,
+  "topic": "Narrow vs general AI",
+  "title": "Narrow vs general AI",
+  "learning_objective": "Set expectations: today's AI is a specialist tool.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Narrow vs general AI",
+      "subtitle": "What AI can and cannot do today",
+      "icon": "eye",
+      "narration": "Will AI replace every engineer next year? First, let us separate two ideas."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Narrow AI",
+      "definition": "AI built for a kind of task, and good only within it.",
+      "narration": "Almost all AI in use today is narrow AI. It is trained for a kind of task, and it works well inside that boundary.",
+      "icon": "chip"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "Narrow AI",
+        "points": [
+          "A kind of task",
+          "Available today",
+          "Spam filter, translator"
+        ]
+      },
+      "bottom": {
+        "title": "General AI",
+        "points": [
+          "Any task, like a person",
+          "Not available today",
+          "Still a research goal"
+        ]
+      },
+      "narration": "General AI would handle any intellectual task, the way a person can. That is still a research goal, not a product you can deploy."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Treat today's AI as a specialist tool.",
+      "icon": "bulb",
+      "narration": "So treat today's AI as a specialist tool, not as a general colleague."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+    }
+  ],
+  "facebook": {
+    "caption": "Narrow AI is here. General AI is still a research goal. Use today's AI as a specialist tool.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI010",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 10,
+  "topic": "Why AI now",
+  "title": "Why AI now",
+  "learning_objective": "Name the three ingredients behind the recent AI boom.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Why is AI everywhere now?",
+      "subtitle": "Three things came together",
+      "icon": "bolt",
+      "narration": "AI has existed for decades. So why does it feel like it arrived overnight?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "The AI boom",
+      "definition": "More data, faster hardware, and better methods.",
+      "narration": "AI research is decades old. It took off recently because three things arrived at the same time.",
+      "icon": "bolt"
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "steps": [
+        "More data online",
+        "Faster chips, such as GPUs",
+        "Better algorithms"
+      ],
+      "narration": "First, there is far more data, thanks to the internet. Second, chips like GPUs became much faster at the math. Third, better algorithms made training large networks practical.",
+      "sync": [
+        "data",
+        "chips",
+        "algorithms"
+      ],
+      "title": "What changed"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Data, hardware, and better methods made modern AI practical.",
+      "icon": "bulb",
+      "narration": "Remember, data, hardware, and better methods came together. That made modern AI practical."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "AI is decades old. Data, faster chips, and better algorithms are why it feels new.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI002",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 2,
+  "topic": "AI, ML and Deep Learning",
+  "title": "AI, ML and Deep Learning",
+  "learning_objective": "Show how AI, machine learning and deep learning nest.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "AI, ML, Deep Learning",
+      "subtitle": "Three terms, one nesting",
+      "icon": "network",
+      "narration": "People say AI, ML, and deep learning as if they mean the same thing. They do not."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Machine Learning",
+      "definition": "Software that learns rules from examples, instead of being given every rule.",
+      "narration": "Machine learning is the part of AI where software learns its rules from examples, instead of a person writing every rule by hand.",
+      "icon": "gear"
+    },
+    {
+      "id": "diagram_flow",
+      "type": "diagram_flow",
+      "nodes": [
+        {
+          "label": "Artificial Intelligence",
+          "icon": "brain",
+          "note": "The big idea"
+        },
+        {
+          "label": "Machine Learning",
+          "icon": "gear",
+          "note": "Learns from data"
+        },
+        {
+          "label": "Deep Learning",
+          "icon": "network",
+          "note": "Uses neural networks"
+        }
+      ],
+      "narration": "Think of three circles, one inside the other. The largest is artificial intelligence. Inside it sits machine learning. And inside that is deep learning.",
+      "sync": [
+        "artificial",
+        "machine",
+        "deep"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Deep learning is inside machine learning, which is inside AI.",
+      "icon": "bulb",
+      "narration": "Remember the nesting. Deep learning sits inside machine learning, which sits inside AI."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "AI, machine learning, deep learning: they are nested, not the same. Deep learning sits inside ML, which sits inside AI.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

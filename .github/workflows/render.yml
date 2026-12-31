@@ -1,0 +1,205 @@
+name: AI Infra - Generate Video
+# Triggered by Make.com (workflow_dispatch / repository_dispatch) after it commits a storyboard,
+# or manually. One job does: reserve queue -> validate -> assets -> narration -> render -> merge
+# -> verify -> artifact -> (optional) publish -> queue update; recovery on failure.
+on:
+  workflow_dispatch:
+    inputs:
+      storyboard:
+        description: "Queue id or storyboard file, e.g. AI001 or storyboards/AI001_alphabet_amma.json"
+        required: true
+      publish:
+        description: "Publish to Facebook (also requires repo variable REELS_PUBLISH_ENABLED=true)"
+        type: boolean
+        default: false
+      use_queue:
+        description: "Reserve/update the publishing queue (false = preview render only)"
+        type: boolean
+        default: true
+  repository_dispatch:
+    types: [reels-render]
+  workflow_call:            # used by "AI Infra - Daily Pipeline"
+    inputs:
+      storyboard:
+        type: string
+        required: true
+      publish:
+        type: boolean
+        default: false
+      use_queue:
+        type: boolean
+        default: true
+
+concurrency:
+  group: reels-render
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONIOENCODING: "utf-8"
+  STORYBOARD: ${{ inputs.storyboard || github.event.client_payload.storyboard }}
+  USE_QUEUE: ${{ github.event_name == 'repository_dispatch' && 'true' || inputs.use_queue }}
+  WANT_PUBLISH: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.publish == true || inputs.publish }}
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main          # latest main, so a storyboard committed moments ago is present
+
+      - name: Resolve storyboard and queue id
+        id: meta
+        run: |
+          # Accept "AI001", "AI001_alphabet_amma.json" or "storyboards/AI001_alphabet_amma.json" (spaces ignored).
+          SB="$(echo "$STORYBOARD" | xargs)"
+          if [ ! -f "$SB" ] && [ -f "storyboards/$SB" ]; then SB="storyboards/$SB"; fi
+          if [ ! -f "$SB" ] && [[ "$SB" =~ ^AI[0-9]{3}$ ]]; then
+            MATCHES=(storyboards/${SB}_*.json storyboards/${SB}.json)
+            for m in "${MATCHES[@]}"; do [ -f "$m" ] && SB="$m" && break; done
+          fi
+          test -f "$SB" || { echo "Storyboard not found: '$STORYBOARD'. Use e.g. AI001 or storyboards/AI001_alphabet_amma.json"; ls storyboards; exit 1; }
+          echo "SB_PATH=$SB" >> "$GITHUB_ENV"
+          echo "Using storyboard: $SB"
+          QID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['queue_id'])" "$SB")
+          echo "queue_id=$QID" >> "$GITHUB_OUTPUT"
+          echo "### $QID" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "PowerShell Academy Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Validation first: it needs only the standard library + numpy/pillow-free modules.
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: "3.11"
+
+      # ---------------- APT packages (cached as .deb archive) ----------------
+      - name: Restore apt cache
+        uses: actions/cache@v4
+        with:
+          path: ~/apt-cache
+          key: reels-apt-ubuntu2404-v1
+      - name: Install system packages
+        run: |
+          mkdir -p ~/apt-cache
+          PKGS="ffmpeg libcairo2-dev libpango1.0-dev pkg-config libsndfile1"
+          MISSING=$(for p in $PKGS; do dpkg-query -W -f='${Status}' $p 2>/dev/null | grep -q "install ok installed" || echo $p; done)
+          if [ -n "$MISSING" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends -o Dir::Cache::archives="$HOME/apt-cache" $MISSING
+            sudo chown -R "$USER" ~/apt-cache
+          fi
+
+      # ---------------- Python venv cache (same technique as magix-video-engine) ----------------
+      - name: Restore Python environment
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: reels-venv-ubuntu2404-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('requirements.txt') }}-v1
+      - name: Install Python dependencies
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+      - name: Activate venv
+        run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+
+            - name: Validate storyboard
+        run: python -m reels.pipeline validate "$SB_PATH" $([ "$USE_QUEUE" = "true" ] || echo --no-queue)
+
+      - name: Reserve queue entry (pending -> processing)
+        if: env.USE_QUEUE == 'true'
+        run: |
+          git fetch origin main && git checkout -B work origin/main
+          QID="${{ steps.meta.outputs.queue_id }}"
+          STATUS=$(python3 -c "import json,sys;q=json.load(open('publishing_queue.json',encoding='utf-8'));print(next(i['status'] for i in q['queue'] if i['id']==sys.argv[1]))" "$QID")
+          if [ "$STATUS" != "pending" ]; then
+            echo "::error::$QID is '$STATUS', not 'pending', so it will not be rendered again (duplicate protection)."
+            if [ "$STATUS" = "rendered" ]; then
+              echo "::notice::To publish the video that is already rendered, run 'AI Infra - Publish Video' with queue_id $QID."
+            fi
+            echo "- $QID is '$STATUS'. Rendered videos are published with 'AI Infra - Publish Video'." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          python -m reels.queue set "$QID" processing
+          python - <<'PY'
+          from reels.queue import commit_and_push, QUEUE_FILE
+          commit_and_push([QUEUE_FILE], "Reserve ${{ steps.meta.outputs.queue_id }} for rendering")
+          PY
+
+      - name: Prepare build folder
+        run: python -m reels.pipeline assets "$SB_PATH"
+
+      - name: Generate narration (ElevenLabs)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          REELS_TTS_PROVIDER: ${{ vars.REELS_TTS_PROVIDER }}
+          REELS_ELEVEN_MODEL: ${{ vars.REELS_ELEVEN_MODEL }}
+        run: python -m reels.pipeline narrate "$SB_PATH"
+
+      - name: Render animation (Manim)
+        run: |
+          START=$(date +%s)
+          python -m reels.pipeline render "$SB_PATH"
+          echo "- Render: $(( $(date +%s) - START ))s" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Merge audio and video (FFmpeg) and verify
+        run: |
+          python -m reels.pipeline merge "$SB_PATH"
+          python -m reels.pipeline verify "$SB_PATH"
+          python -m reels.pipeline frames "$SB_PATH"
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels-${{ steps.meta.outputs.queue_id }}
+          path: |
+            build/${{ steps.meta.outputs.queue_id }}/final.mp4
+            build/${{ steps.meta.outputs.queue_id }}/report.json
+            build/${{ steps.meta.outputs.queue_id }}/timeline.json
+            build/${{ steps.meta.outputs.queue_id }}/storyboard.json
+            build/${{ steps.meta.outputs.queue_id }}/contact_sheet.png
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Mark rendered
+        if: env.USE_QUEUE == 'true'
+        run: |
+          git fetch origin main && git checkout -B work origin/main
+          python -m reels.queue set "${{ steps.meta.outputs.queue_id }}" rendered
+          python - <<'PY'
+          from reels.queue import commit_and_push, QUEUE_FILE
+          commit_and_push([QUEUE_FILE], "Rendered ${{ steps.meta.outputs.queue_id }}")
+          PY
+
+      # ---------------- Optional publishing: off unless both switches are on ----------------
+      # The MP4 becomes a public GitHub Release asset and the Make.com webhook is called.
+      # Make publishes the Reel and replies with the Reel id.
+      - name: Hand over to Make.com for Facebook publishing
+        id: handoff
+        if: env.USE_QUEUE == 'true' && env.WANT_PUBLISH == 'true' && vars.REELS_PUBLISH_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAKE_PUBLISH_WEBHOOK_URL: ${{ secrets.MAKE_PUBLISH_WEBHOOK_URL }}
+          QID: ${{ steps.meta.outputs.queue_id }}
+        run: bash tools/handoff.sh "$QID" "build/$QID"
+
+      - name: Publishing skipped
+        if: env.WANT_PUBLISH != 'true' || vars.REELS_PUBLISH_ENABLED != 'true'
+        run: |
+          echo "- Facebook publishing skipped: publish ticked=$WANT_PUBLISH, use_queue=$USE_QUEUE, REELS_PUBLISH_ENABLED=${{ vars.REELS_PUBLISH_ENABLED }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- To publish this rendered video later: Actions -> AI Infra - Publish Video -> ${{ steps.meta.outputs.queue_id }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Recover queue after failure
+        if: failure() && env.USE_QUEUE == 'true' && steps.meta.outputs.queue_id != ''
+        run: python -m reels.queue recover "${{ steps.meta.outputs.queue_id }}"

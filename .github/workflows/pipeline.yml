@@ -1,0 +1,68 @@
+﻿name: AI Infra - Daily Pipeline
+# Full automation, one topic per run:
+#   1. plan:    pick the first pending lesson that has a prepared, valid storyboard
+#   2. produce: "AI Infra - Generate Video" renders it, hands it to Make.com, Make posts the Reel and
+#               replies with the Reel id, and the queue becomes "published".
+# Scheduled runs only happen when repository variable REELS_DAILY_ENABLED is 'true'.
+on:
+  schedule:
+    - cron: "30 3 * * *"      # 09:00 IST every day (time to be confirmed)
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to Facebook through Make.com"
+        type: boolean
+        default: true
+
+concurrency:
+  group: reels-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || vars.REELS_DAILY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      storyboard: ${{ steps.plan.outputs.storyboard }}
+    env:
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install light dependencies
+        run: pip install -q -r requirements-ci.txt
+      - name: Pick topic and write storyboard
+        id: plan
+        run: |
+          git config user.name "PowerShell Academy Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m reels.plan
+      - name: Summary
+        run: |
+          if [ -n "${{ steps.plan.outputs.storyboard }}" ]; then
+            echo "- Next video: ${{ steps.plan.outputs.storyboard }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Nothing to produce today (no pending lesson with a prepared storyboard)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  produce:
+    needs: plan
+    if: needs.plan.outputs.storyboard != ''
+    uses: ./.github/workflows/render.yml
+    with:
+      storyboard: ${{ needs.plan.outputs.storyboard }}
+      use_queue: true
+      publish: ${{ github.event_name == 'schedule' || inputs.publish }}
+    secrets: inherit

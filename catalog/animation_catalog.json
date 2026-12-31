@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "engine": "AI for Infrastructure Engineers 1.0",
+  "common_required_fields": ["id", "type", "narration"],
+  "common_optional_fields": {
+    "pause_after": "float:0-3",
+    "sync": {"list": "str", "min": 1, "max": 6}
+  },
+  "icons": ["brain", "database", "server", "cloud", "gear", "doc", "search", "chat", "user", "lock", "chip",
+            "bulb", "network", "code", "shield", "chart", "clock", "bolt", "tag", "eye", "check", "cross"],
+  "field_types": {
+    "text:N": "Non-empty on-screen text, at most N characters. Keep it short: the narration carries the explanation.",
+    "int:a-b": "Integer in range.",
+    "enum:x|y": "One of the listed values.",
+    "icon": "One of the icon names listed under 'icons'."
+  },
+  "components": {
+    "hook": {
+      "description": "Opening card: lesson number, big title, one-line subtitle and an icon.",
+      "required": {"title": "text:44"},
+      "optional": {"subtitle": "text:70", "icon": "icon"}
+    },
+    "concept": {
+      "description": "One term and its plain definition.",
+      "required": {"term": "text:28", "definition": "text:110"},
+      "optional": {"icon": "icon", "example": "text:80"}
+    },
+    "analogy": {
+      "description": "A familiar everyday thing on top, the AI/infra idea below it.",
+      "required": {
+        "like": {"object": {"title": "text:26", "text": "text:75", "icon": "icon?"}},
+        "is": {"object": {"title": "text:26", "text": "text:75", "icon": "icon?"}}
+      },
+      "optional": {}
+    },
+    "diagram_flow": {
+      "description": "Boxes connected by arrows, top to bottom. Each box lights up when it is spoken (use sync).",
+      "required": {"nodes": {"list": {"object": {"label": "text:24", "icon": "icon?", "note": "text:34?"}}, "min": 2, "max": 5}},
+      "optional": {"title": "text:44"}
+    },
+    "compare": {
+      "description": "Two cards, one above the other, with up to three short points each.",
+      "required": {
+        "top": {"object": {"title": "text:24", "points": {"list": "text:38", "min": 1, "max": 3}}},
+        "bottom": {"object": {"title": "text:24", "points": {"list": "text:38", "min": 1, "max": 3}}}
+      },
+      "optional": {"title": "text:44"}
+    },
+    "steps": {
+      "description": "A short numbered list that appears step by step (use sync).",
+      "required": {"steps": {"list": "text:46", "min": 2, "max": 4}},
+      "optional": {"title": "text:44"}
+    },
+    "chat_example": {
+      "description": "A prompt bubble and the AI's reply bubble.",
+      "required": {"prompt": "text:170", "reply": "text:230"},
+      "optional": {"prompt_label": "text:14", "reply_label": "text:14"}
+    },
+    "code_snippet": {
+      "description": "A small terminal/code panel whose lines appear one by one (use sync), with optional output.",
+      "required": {"lines": {"list": "text:42", "min": 1, "max": 6}},
+      "optional": {"title": "text:30", "output": "text:90"}
+    },
+    "big_number": {
+      "description": "One large value with a caption (a year, a size, a count).",
+      "required": {"value": "text:12", "label": "text:70"},
+      "optional": {"icon": "icon"}
+    },
+    "quiz": {
+      "description": "A question with three options; the right one lights up near the end.",
+      "required": {"question": "text:80", "options": {"list": "text:34", "min": 3, "max": 3}, "answer": "int:1-3"},
+      "optional": {}
+    },
+    "takeaway": {
+      "description": "The one thing to remember.",
+      "required": {"text": "text:90"},
+      "optional": {"icon": "icon"}
+    },
+    "outro": {
+      "description": "PowerShell Academy sign-off with the website.",
+      "required": {},
+      "optional": {"message": "text:60"}
+    }
+  }
+}

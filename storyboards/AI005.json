@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI005",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 5,
+  "topic": "Rules vs learning",
+  "title": "Rules vs learning",
+  "learning_objective": "Contrast hand-written rules with rules learned from examples.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Rules or learning?",
+      "subtitle": "Two ways to build software",
+      "icon": "code",
+      "narration": "How would you detect a spam email? You could write rules. Or you could let software learn them."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Learning from data",
+      "definition": "The program finds the rules itself from examples.",
+      "narration": "In traditional software, a person writes the rules. In machine learning, you give examples, and the software works out the rules itself.",
+      "icon": "brain"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "Written rules",
+        "points": [
+          "You code every rule",
+          "Easy to explain",
+          "Breaks on new cases"
+        ]
+      },
+      "bottom": {
+        "title": "Learned rules",
+        "points": [
+          "Found from examples",
+          "Copes with messy input",
+          "Needs good data"
+        ]
+      },
+      "narration": "Written rules are easy to explain, but they break when something new appears. Learned rules cope better with messy input, but they depend on good data."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "When rules are too hard to write, let examples teach.",
+      "icon": "bulb",
+      "narration": "Remember, when rules are too hard to write by hand, let examples teach the software."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "Hand-written rules or rules learned from data? Each has a place. Knowing which to use is the skill.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

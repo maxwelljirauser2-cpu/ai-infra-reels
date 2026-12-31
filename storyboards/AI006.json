@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI006",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 6,
+  "topic": "Neural networks",
+  "title": "Neural networks",
+  "learning_objective": "Describe a neural network as layers of simple math.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Neural networks",
+      "subtitle": "Layers of simple math",
+      "icon": "network",
+      "narration": "Neural networks power most modern AI. What is actually inside one?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Neural network",
+      "definition": "Layers of simple units that pass numbers forward.",
+      "narration": "A neural network is layers of simple math units. Each one takes numbers in, does a small calculation, and passes the result on.",
+      "example": "Loosely inspired by the brain",
+      "icon": "network"
+    },
+    {
+      "id": "diagram_flow",
+      "type": "diagram_flow",
+      "nodes": [
+        {
+          "label": "Input layer",
+          "icon": "database",
+          "note": "Raw numbers in"
+        },
+        {
+          "label": "Hidden layers",
+          "icon": "network",
+          "note": "Find patterns"
+        },
+        {
+          "label": "Output layer",
+          "icon": "bulb",
+          "note": "The prediction"
+        }
+      ],
+      "narration": "Data enters at the input layer. It passes through hidden layers that pick out patterns. And the output layer gives the prediction.",
+      "sync": [
+        "input",
+        "hidden",
+        "output"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "A neural network is many layers of simple math that find patterns.",
+      "icon": "bulb",
+      "narration": "So a neural network is just many layers of simple math, working together to find patterns."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "Inside a neural network: an input layer, hidden layers, and an output layer. Simple math, stacked.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

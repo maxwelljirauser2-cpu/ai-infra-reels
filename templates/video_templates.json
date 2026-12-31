@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "engine": "AI for Infrastructure Engineers 1.0",
+  "defaults": {
+    "target_duration_seconds": 40,
+    "min_duration_seconds": 25,
+    "max_duration_seconds": 60,
+    "target_narration_words": 100
+  },
+  "global_rules": [
+    "One small idea per reel. If it needs two ideas, it is two reels.",
+    "Speak like a senior engineer explaining to a colleague: plain, calm, no hype.",
+    "Open with a concrete question or a situation an infrastructure engineer has seen.",
+    "Short sentences. Spell out acronyms the first time (Large Language Model, LLM).",
+    "On-screen text is a label, not a transcript.",
+    "Every claim must be accurate and stable over time. Avoid product versions, prices and benchmarks.",
+    "Always end with a takeaway scene (one sentence to remember) and the PowerShell Academy outro."
+  ],
+  "templates": {
+    "concept_lesson": {
+      "name": "Concept lesson",
+      "categories": ["ai_basics", "machine_learning", "generative_ai", "prompt_engineering", "rag", "agents_tools",
+                     "ai_for_infra", "ai_ops_security"],
+      "min_scenes": 5,
+      "max_scenes": 8,
+      "target_narration_words": 100,
+      "sequence": [
+        {"role": "opening", "allowed_types": ["hook"], "required": true, "max_repeats": 1},
+        {"role": "definition", "allowed_types": ["concept", "big_number"], "required": true, "max_repeats": 1},
+        {"role": "explain", "allowed_types": ["analogy", "diagram_flow", "compare", "steps", "chat_example", "code_snippet", "big_number"], "required": true, "max_repeats": 3},
+        {"role": "remember", "allowed_types": ["takeaway"], "required": true, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["outro"], "required": true, "max_repeats": 1}
+      ]
+    },
+    "quiz_lesson": {
+      "name": "Quick quiz",
+      "categories": ["ai_basics", "machine_learning", "generative_ai", "prompt_engineering", "rag", "agents_tools",
+                     "ai_for_infra", "ai_ops_security"],
+      "min_scenes": 4,
+      "max_scenes": 6,
+      "target_narration_words": 80,
+      "sequence": [
+        {"role": "opening", "allowed_types": ["hook"], "required": true, "max_repeats": 1},
+        {"role": "question", "allowed_types": ["quiz"], "required": true, "max_repeats": 1},
+        {"role": "explain", "allowed_types": ["concept", "analogy", "compare", "diagram_flow"], "required": false, "max_repeats": 1},
+        {"role": "remember", "allowed_types": ["takeaway"], "required": true, "max_repeats": 1},
+        {"role": "closing", "allowed_types": ["outro"], "required": true, "max_repeats": 1}
+      ]
+    }
+  }
+}

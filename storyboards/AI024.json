@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI024",
+  "category": "generative_ai",
+  "template": "concept_lesson",
+  "episode": 24,
+  "topic": "What is an LLM?",
+  "title": "What is an LLM?",
+  "learning_objective": "Define a large language model.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What is an LLM?",
+      "subtitle": "Large Language Model, explained",
+      "icon": "chat",
+      "narration": "LLM is everywhere in the news. Here is what it means, in plain words."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "LLM",
+      "definition": "A Large Language Model, trained on huge amounts of text.",
+      "narration": "LLM stands for large language model. It is a neural network trained on a huge amount of text, so that it can work with language.",
+      "icon": "chat"
+    },
+    {
+      "id": "chat_example",
+      "type": "chat_example",
+      "prompt": "Explain DNS in one sentence.",
+      "reply": "DNS turns names like example.com into IP addresses, so computers can find each other.",
+      "narration": "You type a prompt, and the model writes a reply. Here, it explains DNS in one sentence.",
+      "prompt_label": "You",
+      "reply_label": "LLM"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "An LLM is a neural network trained on large amounts of text.",
+      "icon": "bulb",
+      "narration": "Remember, an LLM is a neural network trained on large amounts of text, to produce language."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+    }
+  ],
+  "facebook": {
+    "caption": "LLM means Large Language Model: a neural network trained on huge amounts of text.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

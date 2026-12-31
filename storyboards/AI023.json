@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI023",
+  "category": "generative_ai",
+  "template": "concept_lesson",
+  "episode": 23,
+  "topic": "Generative AI",
+  "title": "Generative AI",
+  "learning_objective": "Define generative AI and contrast it with predictive AI.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What is generative AI?",
+      "subtitle": "AI that creates new content",
+      "icon": "bulb",
+      "narration": "ChatGPT, Copilot, image generators. What do they have in common?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Generative AI",
+      "definition": "Models that create new text, images, code, or audio.",
+      "narration": "Generative AI creates new content. It can write text, produce images, generate code, or synthesize audio.",
+      "icon": "bulb"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "Predictive AI",
+        "points": [
+          "Labels or scores data",
+          "Spam or not spam",
+          "Forecasts a number"
+        ]
+      },
+      "bottom": {
+        "title": "Generative AI",
+        "points": [
+          "Creates new content",
+          "Writes an email",
+          "Drafts a script"
+        ]
+      },
+      "narration": "Older machine learning mostly classified or predicted. Generative AI produces something new, such as a draft email, or a first version of a script."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Generative AI produces new content from patterns it learned.",
+      "icon": "bulb",
+      "narration": "Remember, generative AI produces new content from patterns it learned in training."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+    }
+  ],
+  "facebook": {
+    "caption": "Predictive AI labels and forecasts. Generative AI creates. Both are machine learning.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI029",
+  "category": "generative_ai",
+  "template": "concept_lesson",
+  "episode": 29,
+  "topic": "Hallucinations",
+  "title": "Hallucinations",
+  "learning_objective": "Explain hallucinations and the habit of verifying.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "AI hallucinations",
+      "subtitle": "Confident, fluent, and wrong",
+      "icon": "cross",
+      "narration": "An AI tool gives you a command that looks perfect. But does it exist?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Hallucination",
+      "definition": "Output that sounds right, but is false or made up.",
+      "narration": "A hallucination is an answer that sounds confident and fluent, but is false or invented. The model is not lying. It is predicting likely text.",
+      "icon": "cross"
+    },
+    {
+      "id": "chat_example",
+      "type": "chat_example",
+      "prompt": "What does Repair-ServerAutomatically do?",
+      "reply": "Repair-ServerAutomatically scans a server, fixes common faults, and restarts failed services.",
+      "narration": "Ask about a command that does not exist, and a model may still describe it, in detail. Always verify commands before you run them.",
+      "prompt_label": "You",
+      "reply_label": "LLM"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Fluent does not mean correct. Verify before you run.",
+      "icon": "bulb",
+      "narration": "Remember, fluent does not mean correct. Verify before you trust, and before you run."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "That cmdlet looks real. It is not. AI can invent commands with total confidence, so verify before you run.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

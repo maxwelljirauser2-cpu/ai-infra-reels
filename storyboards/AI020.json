@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI020",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 20,
+  "topic": "Anomaly detection",
+  "title": "Anomaly detection",
+  "learning_objective": "Explain anomaly detection on infrastructure metrics.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Anomaly detection",
+      "subtitle": "Spot what looks unusual",
+      "icon": "eye",
+      "narration": "No one can watch every dashboard all day. So how can software notice something odd?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Anomaly detection",
+      "definition": "Finding data points that differ from the normal pattern.",
+      "narration": "Anomaly detection means finding data that does not fit the normal pattern.",
+      "example": "CPU spike at 3 AM when it is usually idle",
+      "icon": "eye"
+    },
+    {
+      "id": "diagram_flow",
+      "type": "diagram_flow",
+      "nodes": [
+        {
+          "label": "Metrics",
+          "icon": "chart",
+          "note": "CPU, latency, errors"
+        },
+        {
+          "label": "Learn normal",
+          "icon": "brain",
+          "note": "Baseline from history"
+        },
+        {
+          "label": "Flag outliers",
+          "icon": "eye",
+          "note": "Alert the team"
+        }
+      ],
+      "narration": "Take your metrics, such as CPU and latency. The model learns what normal looks like from history. Then it flags anything that strays far from that baseline.",
+      "sync": [
+        "metrics",
+        "normal",
+        "flags"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Learn what normal looks like, then flag what is not.",
+      "icon": "bulb",
+      "narration": "Remember, learn what normal looks like, then flag what is not."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+    }
+  ],
+  "facebook": {
+    "caption": "Anomaly detection: learn what normal looks like, then flag what is not. A natural fit for infrastructure metrics.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+name: AI Infra - Test Make Webhook
+# Sends one sample payload to the Make.com webhook (secret MAKE_PUBLISH_WEBHOOK_URL) so Make can
+# detect the fields. Run it while the Make scenario is waiting ("Run once"). Nothing is published:
+# the sample points at a release that does not exist, so Make's download step fails harmlessly.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Send sample payload
+        env:
+          URL: ${{ secrets.MAKE_PUBLISH_WEBHOOK_URL }}
+        run: |
+          test -n "$URL" || { echo "Secret MAKE_PUBLISH_WEBHOOK_URL is missing"; exit 1; }
+          NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          cat > payload.json <<JSON
+          {"queue_id":"AI000","title":"Sample","description":"Sample caption #PowerShellAcademy","duration_seconds":33.4,"width":1080,"height":1920,"video_url":"https://github.com/maxwelljirauser2-cpu/ai-infra-reels/releases/download/video-AI000/AI000.mp4","github_run_id":"test","sent_at":"$NOW"}
+          JSON
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' --data-binary @payload.json "$URL")
+          echo "Make responded HTTP $code: $(cat resp.txt)"
+          test "$code" -lt 300

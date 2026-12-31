@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI019",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 19,
+  "topic": "False alarms vs missed alerts",
+  "title": "False alarms vs missed alerts",
+  "learning_objective": "Explain false positives and false negatives with alerting.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "False alarms vs misses",
+      "subtitle": "Two kinds of wrong",
+      "icon": "shield",
+      "narration": "Your AI alerting tool pages you at three in the morning for nothing. Or worse, it stays quiet during an outage."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "False positive",
+      "definition": "The model raises an alert when nothing is wrong.",
+      "narration": "A false positive is a false alarm. The model says there is a problem, but there is not.",
+      "icon": "bolt"
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "top": {
+        "title": "False positive",
+        "points": [
+          "Alert, but all is fine",
+          "Wastes on-call time",
+          "Causes alert fatigue"
+        ]
+      },
+      "bottom": {
+        "title": "False negative",
+        "points": [
+          "Problem, but no alert",
+          "Real issue is missed",
+          "Outage may go unseen"
+        ]
+      },
+      "narration": "A false negative is the opposite. A real problem happens, and the model stays silent. Tuning a detector means balancing the two."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Every detector trades false alarms against missed problems.",
+      "icon": "bulb",
+      "narration": "Remember, every detector trades false alarms against missed problems."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+    }
+  ],
+  "facebook": {
+    "caption": "False alarm or missed alert? Every detector trades one for the other. Know which hurts more for your service.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

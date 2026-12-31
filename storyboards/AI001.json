@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI001",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 1,
+  "topic": "What is AI?",
+  "title": "What is AI?",
+  "learning_objective": "Define AI as software that finds patterns in data and predicts.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What is AI?",
+      "subtitle": "Software that learns patterns from data",
+      "icon": "brain",
+      "narration": "You use AI every day, maybe without noticing. So what actually is it?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Artificial Intelligence",
+      "definition": "Software that does tasks that normally need human judgment.",
+      "narration": "Artificial intelligence is software that does tasks we usually think need human judgment. Things like reading text, spotting problems, or recommending what to watch.",
+      "example": "Spam filters, voice assistants, fraud alerts",
+      "icon": "brain"
+    },
+    {
+      "id": "diagram_flow",
+      "type": "diagram_flow",
+      "nodes": [
+        {
+          "label": "Data",
+          "icon": "database",
+          "note": "What it learns from"
+        },
+        {
+          "label": "Model",
+          "icon": "brain",
+          "note": "Finds the patterns"
+        },
+        {
+          "label": "Prediction",
+          "icon": "bulb",
+          "note": "The answer it gives"
+        }
+      ],
+      "narration": "Most modern AI follows one pattern. It takes in data, a model finds patterns in that data, and then it gives you a prediction.",
+      "sync": [
+        "data",
+        "model",
+        "prediction"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "AI is software that finds patterns in data, then predicts.",
+      "icon": "bulb",
+      "narration": "Remember this. AI is software that finds patterns in data, and uses them to predict."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "What is AI, really? In one line: software that finds patterns in data, then predicts. Day 1 of AI for Infrastructure Engineers.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

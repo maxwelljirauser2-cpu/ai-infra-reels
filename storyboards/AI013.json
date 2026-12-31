@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI013",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 13,
+  "topic": "Supervised learning",
+  "title": "Supervised learning",
+  "learning_objective": "Explain learning from labeled examples.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Supervised learning",
+      "subtitle": "Learning from labeled examples",
+      "icon": "tag",
+      "narration": "How does a model learn to spot spam? Someone has to show it examples first."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Supervised learning",
+      "definition": "Learning from examples that already have the right answer.",
+      "narration": "In supervised learning, every training example comes with the correct answer, called a label. The model learns to predict that label.",
+      "icon": "tag"
+    },
+    {
+      "id": "diagram_flow",
+      "type": "diagram_flow",
+      "nodes": [
+        {
+          "label": "Labeled examples",
+          "icon": "tag",
+          "note": "Input plus answer"
+        },
+        {
+          "label": "Training",
+          "icon": "gear",
+          "note": "Finds the pattern"
+        },
+        {
+          "label": "Predictions",
+          "icon": "bulb",
+          "note": "On new data"
+        }
+      ],
+      "narration": "You start with labeled examples, such as emails marked spam or not spam. Training finds the pattern. Then the model makes predictions on new emails.",
+      "sync": [
+        "labeled",
+        "training",
+        "predictions"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Supervised learning means learning from known answers.",
+      "icon": "bulb",
+      "narration": "Remember, supervised learning means learning from examples that already have answers."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "Supervised learning: examples come with the right answer. The model learns to predict it.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

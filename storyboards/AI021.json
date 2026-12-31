@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI021",
+  "category": "machine_learning",
+  "template": "concept_lesson",
+  "episode": 21,
+  "topic": "Features",
+  "title": "Features",
+  "learning_objective": "Explain features as the inputs a model learns from.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What are features?",
+      "subtitle": "The inputs a model looks at",
+      "icon": "tag",
+      "narration": "To predict a disk failure, what would you feed the model? That choice is called features."
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Feature",
+      "definition": "One measurable input the model uses to decide.",
+      "narration": "A feature is one measurable input. For a server, features might be CPU use, memory, and errors per minute.",
+      "example": "CPU %, memory, error count",
+      "icon": "tag"
+    },
+    {
+      "id": "diagram_flow",
+      "type": "diagram_flow",
+      "nodes": [
+        {
+          "label": "Raw data",
+          "icon": "database",
+          "note": "Logs and metrics"
+        },
+        {
+          "label": "Features",
+          "icon": "tag",
+          "note": "Counts and averages"
+        },
+        {
+          "label": "Model",
+          "icon": "brain",
+          "note": "Learns from them"
+        }
+      ],
+      "narration": "Raw data is rarely fed in as it is. You turn it into features, such as averages or counts. The model then learns from those features.",
+      "sync": [
+        "raw",
+        "features",
+        "model"
+      ]
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Features are the inputs a model learns from. Choose them well.",
+      "icon": "bulb",
+      "narration": "Remember, features are the inputs a model learns from, so choose them carefully."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+    }
+  ],
+  "facebook": {
+    "caption": "Features are the inputs a model learns from. For servers: CPU, memory, error counts. Choose them well.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#MachineLearning",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI003",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 3,
+  "topic": "What is an AI model?",
+  "title": "What is an AI model?",
+  "learning_objective": "Explain a model as a file of learned numbers you load and run.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What is an AI model?",
+      "subtitle": "The file that holds what was learned",
+      "icon": "doc",
+      "narration": "You keep hearing the word model. What is it, in engineering terms?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Model",
+      "definition": "A file of numbers that turns an input into a prediction.",
+      "narration": "An AI model is, at its core, a big file of numbers. Give it an input, and those numbers turn it into an output, such as a label, a score, or a sentence.",
+      "example": "Input: a log line. Output: normal or error",
+      "icon": "doc"
+    },
+    {
+      "id": "analogy",
+      "type": "analogy",
+      "like": {
+        "title": "Compiled program",
+        "text": "You do not edit it. You run it.",
+        "icon": "code"
+      },
+      "is": {
+        "title": "Trained model",
+        "text": "You load it and send it inputs.",
+        "icon": "brain"
+      },
+      "narration": "For an engineer, it is a bit like a compiled program. You do not edit it by hand. You load it, send it inputs, and read the results."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "A model is a file of learned numbers that you load and run.",
+      "icon": "bulb",
+      "narration": "So remember, a model is a file of learned numbers that you load and run."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+    }
+  ],
+  "facebook": {
+    "caption": "An AI model is a file of learned numbers. You load it, send it inputs, and read the outputs. Much like running a compiled program.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

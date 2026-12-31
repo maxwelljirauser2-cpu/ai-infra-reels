@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "name": "PowerShell Academy",
+    "series": "AI for Infrastructure Engineers",
+    "website": "www.powershellacademy.com",
+    "website_spoken": "PowerShell Academy dot com",
+    "language": "en"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_seconds": 20,
+    "target_min_seconds": 30,
+    "max_seconds": 65,
+    "safe_area": {
+      "note": "Reels UI covers ~14% top and ~20% bottom, ~12% right. Manim units (frame is 9 x 16).",
+      "top_y": 5.4,
+      "bottom_y": -4.6,
+      "left_x": -3.9,
+      "right_x": 3.6
+    }
+  },
+  "palette": {
+    "bg": "#0B1426",
+    "bg2": "#101D36",
+    "panel": "#16233F",
+    "panel2": "#1B2C4D",
+    "border": "#2B4A7A",
+    "text": "#F1F5F9",
+    "muted": "#94A3B8",
+    "cyan": "#38BDF8",
+    "yellow": "#FFD343",
+    "green": "#86EFAC",
+    "coral": "#FB7185",
+    "purple": "#A78BFA",
+    "orange": "#FDBA74"
+  },
+  "font": {
+    "family": "Inter Reels B",
+    "family_regular": "Inter Reels R",
+    "mono": "JetBrains Mono Reels",
+    "files": [
+      "assets/fonts/Inter-Bold.ttf",
+      "assets/fonts/Inter-Regular.ttf",
+      "assets/fonts/JetBrainsMono-Medium.ttf"
+    ]
+  },
+  "tts": {
+    "provider": "elevenlabs",
+    "speed": 1.0,
+    "lead_in_seconds": 0.3,
+    "default_pause_seconds": 0.45,
+    "providers": {
+      "elevenlabs": {
+        "model_id": "eleven_multilingual_v2",
+        "api_key_env": "ELEVENLABS_API_KEY",
+        "voice_id_env": "ELEVENLABS_VOICE_ID",
+        "stability": 0.5,
+        "similarity_boost": 0.8,
+        "style": 0.0,
+        "cost": "paid plan (Creator). About 1 credit per character, ~700 characters per reel."
+      },
+      "edge": {
+        "voice": "en-US-AndrewNeural",
+        "pitch": "+0Hz",
+        "cost": "free; used only for visual previews (not your voice)"
+      }
+    }
+  },
+  "publishing": {
+    "mode": "make",
+    "note": "Publishing goes through Make.com. Switch on with repository variable REELS_PUBLISH_ENABLED=true."
+  }
+}

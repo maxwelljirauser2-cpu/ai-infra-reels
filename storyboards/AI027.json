@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI027",
+  "category": "generative_ai",
+  "template": "concept_lesson",
+  "episode": 27,
+  "topic": "Next-token prediction",
+  "title": "Next-token prediction",
+  "learning_objective": "Explain how an LLM writes one token at a time.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "How does an LLM write?",
+      "subtitle": "One token at a time",
+      "icon": "chat",
+      "narration": "An LLM can write a whole page. How does it do that?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Next-token prediction",
+      "definition": "The model picks a likely next token, then repeats.",
+      "narration": "At its core, an LLM predicts the next token. It picks a likely one, adds it to the text, and then predicts again.",
+      "icon": "chat"
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "steps": [
+        "Read the prompt",
+        "Predict the next token",
+        "Add it, then repeat"
+      ],
+      "narration": "It reads the prompt. It predicts the next token. Then it adds that token to the text, and repeats until the reply is done.",
+      "sync": [
+        "reads",
+        "predicts",
+        "adds"
+      ],
+      "title": "Writing a reply"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "An LLM writes by predicting one token at a time.",
+      "icon": "bulb",
+      "narration": "Remember, an LLM writes by predicting one token at a time."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+    }
+  ],
+  "facebook": {
+    "caption": "An LLM writes by predicting the next token, again and again. That is the whole loop.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI030",
+  "category": "generative_ai",
+  "template": "quiz_lesson",
+  "episode": 30,
+  "topic": "Quiz: generative AI",
+  "title": "Quiz: generative AI",
+  "learning_objective": "Check temperature versus context window.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Quick quiz: GenAI",
+      "subtitle": "Test yourself in 20 seconds",
+      "icon": "bulb",
+      "narration": "Quick quiz time. One question about how LLMs behave."
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "question": "Which setting makes output more random?",
+      "options": [
+        "Context window",
+        "Temperature",
+        "Token count"
+      ],
+      "answer": 2,
+      "narration": "Which setting makes a model's output more random? Context window, temperature, or token count? Here is the answer: temperature.",
+      "sync": [
+        "answer"
+      ]
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Temperature",
+      "definition": "Higher values give more varied, less predictable output.",
+      "narration": "Higher temperature lets the model pick less likely tokens. That gives more varied output, but a higher risk of mistakes.",
+      "icon": "gear"
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Temperature controls randomness. The context window controls what it sees.",
+      "icon": "bulb",
+      "narration": "Remember, temperature controls randomness, and the context window controls how much the model can see."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+    }
+  ],
+  "facebook": {
+    "caption": "Quick quiz: which setting makes an LLM's output more random? Answer in the comments.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#GenerativeAI",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}

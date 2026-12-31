@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "queue_id": "AI007",
+  "category": "ai_basics",
+  "template": "concept_lesson",
+  "episode": 7,
+  "topic": "Parameters",
+  "title": "Parameters",
+  "learning_objective": "Explain parameters as the learned numbers and why they cost memory.",
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "What are parameters?",
+      "subtitle": "The numbers a model tunes",
+      "icon": "gear",
+      "narration": "You will hear that a model has seven billion parameters. What does that mean?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "term": "Parameter",
+      "definition": "A number inside the model that is adjusted during training.",
+      "narration": "A parameter is one number inside a model. During training, these numbers are adjusted again and again, until the predictions improve.",
+      "icon": "gear"
+    },
+    {
+      "id": "analogy",
+      "type": "analogy",
+      "like": {
+        "title": "Mixing desk",
+        "text": "Many knobs, tuned for one sound",
+        "icon": "gear"
+      },
+      "is": {
+        "title": "Model",
+        "text": "Billions of numbers tuned to fit data",
+        "icon": "brain"
+      },
+      "narration": "Picture a huge mixing desk with billions of knobs. Training turns each knob a tiny bit, until the output sounds right."
+    },
+    {
+      "id": "takeaway",
+      "type": "takeaway",
+      "text": "Parameters are the learned numbers. More of them need more memory.",
+      "icon": "bulb",
+      "narration": "Remember, parameters are the learned numbers, and more of them means more memory."
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+    }
+  ],
+  "facebook": {
+    "caption": "A parameter is one learned number inside a model. Large models have billions, which is why they need so much memory.\n\nMore at www.powershellacademy.com",
+    "hashtags": [
+      "#PowerShellAcademy",
+      "#AIForInfra",
+      "#AIBasics",
+      "#DevOps",
+      "#SysAdmin"
+    ]
+  }
+}
