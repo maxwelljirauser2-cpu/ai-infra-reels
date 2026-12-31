@@ -1,4 +1,4 @@
-﻿"""Unit tests that run without Manim, network, ElevenLabs or Facebook."""
+"""Unit tests that run without Manim, network, ElevenLabs or Facebook."""
 import copy
 
 import pytest

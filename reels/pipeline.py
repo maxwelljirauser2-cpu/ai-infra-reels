@@ -1,4 +1,4 @@
-﻿"""End-to-end build for one storyboard.
+"""End-to-end build for one storyboard.
 
     python -m reels.pipeline run storyboards/AI001.json
     python -m reels.pipeline <validate|assets|narrate|render|merge|verify|frames> storyboard.json

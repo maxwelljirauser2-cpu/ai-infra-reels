@@ -1,4 +1,4 @@
-﻿"""Persistent publishing queue: pending -> processing -> rendered -> published.
+"""Persistent publishing queue: pending -> processing -> rendered -> published.
 
 Queue state machine with fixes over a naive update script:
   * The queue item is located by queue_id passed explicitly (or via storyboard), not only storyboard.json in cwd.

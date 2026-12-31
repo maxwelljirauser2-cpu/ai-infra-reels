@@ -1,4 +1,4 @@
-﻿name: AI Infra - Daily Pipeline
+name: AI Infra - Daily Pipeline
 # Full automation, one topic per run:
 #   1. plan:    pick the first pending lesson that has a prepared, valid storyboard
 #   2. produce: "AI Infra - Generate Video" renders it, hands it to Make.com, Make posts the Reel and

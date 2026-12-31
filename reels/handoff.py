@@ -1,4 +1,4 @@
-﻿"""Hand a rendered video to Make.com for Facebook publishing and record Make's answer.
+"""Hand a rendered video to Make.com for Facebook publishing and record Make's answer.
 
     python -m reels.handoff package build/AI001          # writes build/AI001/publish.json
     python -m reels.handoff notify  build/AI001 <video_url> [--no-push]
