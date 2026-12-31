@@ -81,7 +81,7 @@ def step_merge(sb, out):
     vcodec = ["-c:v", "copy"] if copy else ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio),
            "-map", "0:v:0", "-map", "1:a:0", *vcodec,
-           "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,apad", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+           "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,apad", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
            "-t", f"{vdur:.3f}", "-movflags", "+faststart", str(out / FINAL)]
     subprocess.run(cmd, check=True)
     print(f"Merged ({'stream copy' if copy else 're-encode'}): {out / FINAL}")
@@ -102,6 +102,7 @@ def step_verify(sb, out) -> dict:
         "fps_30": abs(fps - cfg["fps"]) < 0.01,
         "video_h264_yuv420p": vs["codec_name"] == "h264" and vs.get("pix_fmt") == "yuv420p",
         "audio_aac": au["codec_name"] == "aac",
+        "audio_stereo": int(au.get("channels", 0)) == 2,
         "duration_in_range": cfg["min_seconds"] <= dur <= cfg["max_seconds"],
         "video_covers_narration": dur + 0.05 >= narration,
         "no_dead_air_tail": dur - narration < 1.5,
