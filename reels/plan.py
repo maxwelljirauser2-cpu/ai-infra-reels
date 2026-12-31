@@ -2,7 +2,8 @@
 
     python -m reels.plan            # prints and sets GitHub output 'storyboard' (path or empty)
 
-Prepared-storyboard mode only: the next `pending` queue entry that has a valid storyboard is chosen.
+Prepared-storyboard mode only: the next `pending` queue entry that you approved (content_approved_at,
+set by tools/apply_edits.py from the lesson editor) and that has a valid storyboard is chosen.
 Entries without a storyboard are left alone (never invented at run time). Entries whose storyboard is
 invalid are marked failed with the reason, so the daily run moves on to the next lesson.
 """
@@ -27,6 +28,9 @@ def pick(push: bool = True):
         if item["status"] != "pending":
             continue
         qid = item["id"]
+        if not item.get("content_approved_at"):
+            print(f"{qid}: content not approved yet, skipping")
+            continue
         path = storyboard_path(qid)
         if path is None:
             print(f"{qid}: no storyboard yet, skipping")

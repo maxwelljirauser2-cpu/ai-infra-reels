@@ -22,6 +22,7 @@ def main():
     for p in sorted((ROOT / "storyboards").glob("AI*.json")):
         sb = load_json(p)
         sb["_status"] = queue.get(sb["queue_id"], {}).get("status", "?")
+        sb["_approved"] = bool(queue.get(sb["queue_id"], {}).get("content_approved_at"))
         lessons.append(sb)
     cat = load_json(CATALOG_FILE)
     data = {"lessons": lessons, "components": cat["components"], "icons": cat["icons"]}

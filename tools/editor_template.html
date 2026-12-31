@@ -96,14 +96,15 @@ const ORIG = {}; DATA.lessons.forEach(l => { ORIG[l.queue_id] = JSON.stringify(s
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
 saved.lessons = saved.lessons || {}; saved.notes = saved.notes || {}; saved.approved = saved.approved || {};
-const L = DATA.lessons.map(l => saved.lessons[l.queue_id] ? Object.assign(JSON.parse(JSON.stringify(saved.lessons[l.queue_id])), {_status: l._status}) : l);
+DATA.lessons.forEach(l => { if (l._approved) saved.approved[l.queue_id] = true; });   // already approved in the repo
+const L = DATA.lessons.map(l => saved.lessons[l.queue_id] ? Object.assign(JSON.parse(JSON.stringify(saved.lessons[l.queue_id])), {_status: l._status, _approved: l._approved}) : l);
 const open = new Set();
 const CAT_NAMES = {ai_basics:"AI basics", machine_learning:"Machine learning", generative_ai:"Generative AI",
   prompt_engineering:"Prompt engineering", rag:"RAG", agents_tools:"Agents and tools", ai_for_infra:"AI for infrastructure",
   ai_ops_security:"AI security and ops"};
 const HYPE = ["revolutionary","game-changer","game changer","magic","mind-blowing","unbelievable","skyrocket"];
 
-function strip(l) { const c = JSON.parse(JSON.stringify(l)); delete c._status; return c; }
+function strip(l) { const c = JSON.parse(JSON.stringify(l)); delete c._status; delete c._approved; return c; }
 function edited(l) { return JSON.stringify(strip(l)) !== ORIG[l.queue_id]; }
 function persist() {
   saved.lessons = {};

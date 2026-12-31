@@ -12,7 +12,9 @@
       "topic_en": "What is AI?",
       "template": "concept_lesson",
       "dedupe_key": "efd737f97171",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI002",
@@ -23,7 +25,9 @@
       "topic_en": "AI, ML and Deep Learning",
       "template": "concept_lesson",
       "dedupe_key": "d80d36fc0653",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI003",
@@ -34,7 +38,9 @@
       "topic_en": "What is an AI model?",
       "template": "concept_lesson",
       "dedupe_key": "0124b26c3d0f",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI004",
@@ -45,7 +51,9 @@
       "topic_en": "Training vs inference",
       "template": "concept_lesson",
       "dedupe_key": "8c6f0e859477",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI005",
@@ -56,7 +64,9 @@
       "topic_en": "Rules vs learning",
       "template": "concept_lesson",
       "dedupe_key": "0b1791e9b1b5",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI006",
@@ -67,7 +77,9 @@
       "topic_en": "Neural networks",
       "template": "concept_lesson",
       "dedupe_key": "69861b73b6e1",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI007",
@@ -78,7 +90,9 @@
       "topic_en": "Parameters",
       "template": "concept_lesson",
       "dedupe_key": "f1f1425b65e5",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI008",
@@ -89,7 +103,9 @@
       "topic_en": "Narrow vs general AI",
       "template": "concept_lesson",
       "dedupe_key": "339712d6f8cf",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI009",
@@ -100,7 +116,9 @@
       "topic_en": "Garbage in, garbage out",
       "template": "concept_lesson",
       "dedupe_key": "6d6ef69a4333",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI010",
@@ -111,7 +129,9 @@
       "topic_en": "Why AI now",
       "template": "concept_lesson",
       "dedupe_key": "a3ecdfc0ca02",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI011",
@@ -122,7 +142,9 @@
       "topic_en": "Why GPUs",
       "template": "concept_lesson",
       "dedupe_key": "1a607de8a73a",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI012",
@@ -133,7 +155,9 @@
       "topic_en": "Quiz: AI, ML, DL",
       "template": "quiz_lesson",
       "dedupe_key": "1f4ddac1042e",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI013",
@@ -144,7 +168,9 @@
       "topic_en": "Supervised learning",
       "template": "concept_lesson",
       "dedupe_key": "f3faf6658530",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI014",
@@ -155,7 +181,9 @@
       "topic_en": "Unsupervised learning",
       "template": "concept_lesson",
       "dedupe_key": "0a5c8eca94c9",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI015",
@@ -166,7 +194,9 @@
       "topic_en": "Reinforcement learning",
       "template": "concept_lesson",
       "dedupe_key": "d9319b96d4e3",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI016",
@@ -177,7 +207,9 @@
       "topic_en": "Classification vs regression",
       "template": "concept_lesson",
       "dedupe_key": "060b73104cad",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI017",
@@ -188,7 +220,9 @@
       "topic_en": "Overfitting",
       "template": "concept_lesson",
       "dedupe_key": "a2ebfd2b89a7",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI018",
@@ -199,7 +233,9 @@
       "topic_en": "Train, validate, test",
       "template": "concept_lesson",
       "dedupe_key": "45f20f9bd19b",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI019",
@@ -210,7 +246,9 @@
       "topic_en": "False alarms vs missed alerts",
       "template": "concept_lesson",
       "dedupe_key": "5d884725e329",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI020",
@@ -221,7 +259,9 @@
       "topic_en": "Anomaly detection",
       "template": "concept_lesson",
       "dedupe_key": "e401a5fcf389",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI021",
@@ -232,7 +272,9 @@
       "topic_en": "Features",
       "template": "concept_lesson",
       "dedupe_key": "4f944542e06c",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI022",
@@ -243,7 +285,9 @@
       "topic_en": "Quiz: learning types",
       "template": "quiz_lesson",
       "dedupe_key": "51980ad083c7",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI023",
@@ -254,7 +298,9 @@
       "topic_en": "Generative AI",
       "template": "concept_lesson",
       "dedupe_key": "65425cc573a1",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI024",
@@ -265,7 +311,9 @@
       "topic_en": "What is an LLM?",
       "template": "concept_lesson",
       "dedupe_key": "45cc31f52ccd",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI025",
@@ -276,7 +324,9 @@
       "topic_en": "Tokens",
       "template": "concept_lesson",
       "dedupe_key": "3391436a4e72",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI026",
@@ -287,7 +337,9 @@
       "topic_en": "Context window",
       "template": "concept_lesson",
       "dedupe_key": "fcd8bd1f21b3",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI027",
@@ -298,7 +350,9 @@
       "topic_en": "Next-token prediction",
       "template": "concept_lesson",
       "dedupe_key": "bd1a2b46e922",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI028",
@@ -309,7 +363,9 @@
       "topic_en": "Temperature",
       "template": "concept_lesson",
       "dedupe_key": "7033e90fcdda",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI029",
@@ -320,7 +376,9 @@
       "topic_en": "Hallucinations",
       "template": "concept_lesson",
       "dedupe_key": "6b7e0ddbb8e1",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     },
     {
       "id": "AI030",
@@ -331,7 +389,9 @@
       "topic_en": "Quiz: generative AI",
       "template": "quiz_lesson",
       "dedupe_key": "858253aa291d",
-      "status": "pending"
+      "status": "pending",
+      "content_approved_at": "2026-12-31T16:30:00Z",
+      "content_approved_by": "owner (lesson editor review)"
     }
   ]
 }

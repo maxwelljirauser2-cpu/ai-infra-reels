@@ -53,6 +53,12 @@ def main(argv):
         if items[qid]["topic"] != sb["topic"]:
             items[qid].update(topic=sb["topic"], topic_en=sb["topic"], dedupe_key=dedupe_key(sb["topic"]))
         written.append(qid)
+    # approvals: only lessons that were applied cleanly (or not edited) and are still pending
+    from datetime import datetime, timezone
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for qid in data.get("approved", []):
+        if qid in items and qid not in rejected and items[qid]["status"] == "pending":
+            items[qid].setdefault("content_approved_at", stamp)
     write_json(QUEUE_FILE, queue)
     keep = ROOT / "_review" / "last_edits.json"
     write_json(keep, {"source": str(src), "written": written, "rejected": rejected,

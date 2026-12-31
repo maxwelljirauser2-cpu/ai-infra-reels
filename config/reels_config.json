@@ -59,7 +59,8 @@
         "stability": 0.7,
         "similarity_boost": 0.8,
         "style": 0.0,
-        "cost": "paid plan (Creator). About 1 credit per character, ~700 characters per reel."
+        "cost": "paid plan (Creator). About 1 credit per character, ~700 characters per reel.",
+        "stitch": false
       },
       "edge": {
         "voice": "en-US-AndrewNeural",

@@ -22,10 +22,9 @@ from .config import ROOT, load_config, write_json
 from .tts import get_provider
 
 SR = 44100                  # keep ElevenLabs' full quality (it delivers 44.1 kHz)
-# Final voice mastering, used by the merge step and the voice samples:
-# remove rumble, gentle compression so quiet words carry, then loudness to -14 LUFS (typical for Reels).
-MASTER_FILTER = ("highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,"
-                 "loudnorm=I=-14:TP=-1.0:LRA=7")
+# Final voice mastering, used by the merge step and the voice samples: loudness only, to -14 LUFS
+# (typical for Reels). No compression, so the voice keeps its natural dynamics.
+MASTER_FILTER = "loudnorm=I=-14:TP=-1.0:LRA=11"
 SILENCE_THRESHOLD = 0.006   # amplitude below which edges are trimmed
 KEEP_EDGE = 0.04            # seconds of natural silence kept after trimming
 PRONUNCIATION_FILE = ROOT / "config" / "pronunciation.json"

@@ -92,12 +92,16 @@ class ElevenLabsTTS(TTSProvider):
                 "style": num("REELS_ELEVEN_STYLE", "style", 0.0), "use_speaker_boost": True,
                 "speed": max(0.7, min(1.2, speed))}
 
+    def _stitch(self):
+        v = os.environ.get("REELS_ELEVEN_STITCH", "").strip().lower()
+        return v in ("1", "true") if v else bool(self.cfg.get("stitch", False))
+
     def fingerprint(self, speed):
         # voice id, model and the effective settings are all in the cache key, so a change never reuses old audio
         vid = os.environ.get(self.cfg["voice_id_env"], "").strip()
         s = self._settings(speed)
         return (f"elevenlabs|voice={vid}|model={os.environ.get('REELS_ELEVEN_MODEL') or self.cfg['model_id']}|"
-                + "|".join(f"{k}={v}" for k, v in sorted(s.items())) + "|stitch=1")
+                + "|".join(f"{k}={v}" for k, v in sorted(s.items())) + f"|stitch={int(self._stitch())}")
 
     def synthesize(self, text, out_path, speed, previous_text="", next_text=""):
         import requests
@@ -107,10 +111,11 @@ class ElevenLabsTTS(TTSProvider):
         voice = self._voice_id()
         model = os.environ.get("REELS_ELEVEN_MODEL") or self.cfg["model_id"]
         body = {"text": text, "model_id": model, "voice_settings": self._settings(speed)}
-        # Request stitching: the surrounding narration keeps one natural flow across scenes.
-        if previous_text:
+        # Optional request stitching (config tts.providers.elevenlabs.stitch): the surrounding narration
+        # is sent as context for one continuous intonation. Off by default; the plain delivery was preferred.
+        if previous_text and self._stitch():
             body["previous_text"] = previous_text[-1000:]
-        if next_text:
+        if next_text and self._stitch():
             body["next_text"] = next_text[:1000]
         url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps"
         r = None
