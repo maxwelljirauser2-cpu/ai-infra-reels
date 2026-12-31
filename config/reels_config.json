@@ -1,4 +1,4 @@
-{
+﻿{
   "brand": {
     "name": "PowerShell Academy",
     "series": "AI for Infrastructure Engineers",
@@ -56,7 +56,7 @@
         "model_id": "eleven_multilingual_v2",
         "api_key_env": "ELEVENLABS_API_KEY",
         "voice_id_env": "ELEVENLABS_VOICE_ID",
-        "stability": 0.5,
+        "stability": 0.7,
         "similarity_boost": 0.8,
         "style": 0.0,
         "cost": "paid plan (Creator). About 1 credit per character, ~700 characters per reel."
