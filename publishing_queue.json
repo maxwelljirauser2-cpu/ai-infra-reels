@@ -12,7 +12,7 @@
       "topic_en": "What is AI?",
       "template": "concept_lesson",
       "dedupe_key": "efd737f97171",
-      "status": "rendered",
+      "status": "verification_pending",
       "content_approved_at": "2026-12-31T16:30:00Z",
       "content_approved_by": "owner (lesson editor review)",
       "processing_started_at": "2027-01-01T05:12:39.825373+00:00",
@@ -30,10 +30,17 @@
           "from": "processing",
           "to": "rendered",
           "run": "53092887455"
+        },
+        {
+          "at": "2027-01-01T05:13:16.155937+00:00",
+          "from": "rendered",
+          "to": "verification_pending",
+          "run": "53092887455"
         }
       ],
-      "updated_at": "2027-01-01T05:13:11.321989+00:00",
-      "rendered_at": "2027-01-01T05:13:11.321989+00:00"
+      "updated_at": "2027-01-01T05:13:16.155937+00:00",
+      "rendered_at": "2027-01-01T05:13:11.321989+00:00",
+      "verification_pending_at": "2027-01-01T05:13:16.155937+00:00"
     },
     {
       "id": "AI002",
