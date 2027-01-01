@@ -1,0 +1,67 @@
+name: AI Infra - Resend to Make
+# Sends a video that is waiting in verification_pending to Make again, with a new sent_at, reusing the
+# video already on its GitHub Release (no re-render, no ElevenLabs cost).
+# Use ONLY after checking the Facebook Page: the Reel must NOT be there. The Make "Fresh only" filter
+# keeps blocking the old request, so only this new one can post.
+on:
+  workflow_dispatch:
+    inputs:
+      queue_id:
+        description: "Queue id waiting in verification_pending, e.g. AI001"
+        required: true
+      not_on_page:
+        description: "I checked the PowerShell Academy Page and this Reel is NOT posted"
+        type: boolean
+        default: false
+concurrency:
+  group: reels-render
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  resend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONIOENCODING: "utf-8"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check
+        id: check
+        env:
+          RAW_QID: ${{ inputs.queue_id }}
+          CONFIRMED: ${{ inputs.not_on_page }}
+          ENABLED: ${{ vars.REELS_PUBLISH_ENABLED }}
+        run: |
+          QID="$(echo "$RAW_QID" | xargs | tr '[:lower:]' '[:upper:]')"
+          [[ "$QID" =~ ^AI[0-9]{3}$ ]] || { echo "Queue id must look like AI001"; exit 1; }
+          [ "$CONFIRMED" = "true" ] || { echo "Tick 'not_on_page' after checking the Page. Nothing was sent."; exit 1; }
+          [ "$ENABLED" = "true" ] || { echo "Repository variable REELS_PUBLISH_ENABLED is not 'true'"; exit 1; }
+          STATUS=$(python3 -c "import json,sys;q=json.load(open('publishing_queue.json',encoding='utf-8'));print(next(i['status'] for i in q['queue'] if i['id']==sys.argv[1]))" "$QID")
+          [ "$STATUS" = "verification_pending" ] || { echo "$QID is '$STATUS'; only verification_pending can be resent."; exit 1; }
+          if [ -f "publishing_receipts/$QID.json" ]; then echo "$QID already has a receipt; not resending."; exit 1; fi
+          echo "qid=$QID" >> "$GITHUB_OUTPUT"
+      - name: Resend
+        env:
+          QID: ${{ steps.check.outputs.qid }}
+          MAKE_PUBLISH_WEBHOOK_URL: ${{ secrets.MAKE_PUBLISH_WEBHOOK_URL }}
+        run: |
+          git config user.name "PowerShell Academy Automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "build/$QID"
+          gh release download "video-$QID" -p publish.json -D "build/$QID" --clobber
+          VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$QID/$QID.mp4"
+          code=$(curl -sIL -o /dev/null -w '%{http_code}' "$VIDEO_URL")
+          [ "$code" = "200" ] || { echo "Video not reachable ($code): $VIDEO_URL"; exit 1; }
+          python -m reels.handoff notify "build/$QID" "$VIDEO_URL"
+          echo "- Resent $QID to Make: $VIDEO_URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove published video from the public release
+        env:
+          QID: ${{ steps.check.outputs.qid }}
+        run: bash tools/cleanup_release.sh "$QID"
