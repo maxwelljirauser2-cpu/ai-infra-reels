@@ -61,7 +61,7 @@
     {
       "id": "outro",
       "type": "outro",
-      "narration": "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com."
+      "narration": "More tomorrow. Follow PowerShell Academy."
     }
   ],
   "facebook": {
@@ -70,8 +70,7 @@
       "#PowerShellAcademy",
       "#AIForInfra",
       "#AIBasics",
-      "#DevOps",
-      "#SysAdmin"
+      "#DevOps"
     ]
   }
 }

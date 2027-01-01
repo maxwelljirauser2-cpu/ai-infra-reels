@@ -50,7 +50,7 @@
     {
       "id": "outro",
       "type": "outro",
-      "narration": "That is one small step. Follow PowerShell Academy for the next one."
+      "narration": "Follow PowerShell Academy for the next lesson."
     }
   ],
   "facebook": {
@@ -59,8 +59,7 @@
       "#PowerShellAcademy",
       "#AIForInfra",
       "#AIBasics",
-      "#DevOps",
-      "#SysAdmin"
+      "#DevOps"
     ]
   }
 }

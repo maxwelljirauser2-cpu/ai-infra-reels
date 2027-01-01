@@ -1,7 +1,7 @@
 """Hand a rendered video to Make.com for Facebook publishing and record Make's answer.
 
     python -m reels.handoff package build/AI001          # writes build/AI001/publish.json
-    python -m reels.handoff notify  build/AI001 <video_url> [--no-push]
+    python -m reels.handoff notify  build/AI001 <video_url> [--no-push] [--no-record]
 
 `notify` POSTs the payload and the public video URL to the Make webhook (env MAKE_PUBLISH_WEBHOOK_URL)
 and waits for the scenario's "Webhook response" (Make allows up to 180 s). Expected replies:
@@ -63,7 +63,7 @@ def parse_reply(status_code: int, body: str) -> dict:
     return {"status": "unknown", "detail": json.dumps(data, ensure_ascii=False)[:200], "http": status_code}
 
 
-def notify(build_dir: Path, video_url: str, push: bool = True) -> dict:
+def notify(build_dir: Path, video_url: str, push: bool = True, record: bool = True) -> dict:
     url = os.environ.get("MAKE_PUBLISH_WEBHOOK_URL")
     if not url:
         raise RuntimeError("MAKE_PUBLISH_WEBHOOK_URL is not set.")
@@ -82,6 +82,10 @@ def notify(build_dir: Path, video_url: str, push: bool = True) -> dict:
     print(f"Make replied HTTP {code}: {body[:300]}")
     result = parse_reply(code, body)
     qid = payload["queue_id"]
+    if not record:
+        # test post: report Make's answer, never touch the queue or receipts
+        print(f"Test post, not recorded: {result}")
+        return result
     if result["status"] in ("published", "failed"):
         from .queue import confirm_external
         confirm_external(qid, result["status"], result.get("video_id", ""), result.get("reel_url", ""),
@@ -104,8 +108,8 @@ def main(argv=None):
         print(json.dumps(package(Path(a[1])), ensure_ascii=False, indent=2))
         return 0
     if len(a) >= 3 and a[0] == "notify":
-        notify(Path(a[1]), a[2], push="--no-push" not in a)
-        return 0
+        r = notify(Path(a[1]), a[2], push="--no-push" not in a, record="--no-record" not in a)
+        return 0 if r["status"] != "failed" else 1
     print(__doc__)
     return 1
 

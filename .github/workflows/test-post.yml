@@ -1,0 +1,114 @@
+name: AI Infra - Test Post
+# Renders one lesson and REALLY posts it through Make (Facebook, and YouTube if the scenario has it),
+# without touching the queue or receipts. For testing the Make scenario, e.g. a new YouTube step.
+# The lesson may already be published: this is a deliberate extra post (delete it on Facebook yourself).
+on:
+  workflow_dispatch:
+    inputs:
+      queue_id:
+        description: "Lesson to render and post, e.g. AI001"
+        required: true
+      i_understand:
+        description: "I understand this posts publicly to the Page (and YouTube) and is not recorded"
+        type: boolean
+        default: false
+concurrency:
+  group: reels-render
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  test-post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: "utf-8"
+      GH_TOKEN: ${{ github.token }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      REELS_TTS_PROVIDER: ${{ vars.REELS_TTS_PROVIDER }}
+    steps:
+      - name: Check
+        id: check
+        env:
+          RAW_QID: ${{ inputs.queue_id }}
+          OK: ${{ inputs.i_understand }}
+          ENABLED: ${{ vars.REELS_PUBLISH_ENABLED }}
+        run: |
+          QID="$(echo "$RAW_QID" | xargs | tr '[:lower:]' '[:upper:]')"
+          [[ "$QID" =~ ^AI[0-9]{3}$ ]] || { echo "Queue id must look like AI001"; exit 1; }
+          [ "$OK" = "true" ] || { echo "Tick 'i_understand' to confirm a real, unrecorded post."; exit 1; }
+          [ "$ENABLED" = "true" ] || { echo "Repository variable REELS_PUBLISH_ENABLED is not 'true'"; exit 1; }
+          echo "qid=$QID" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: "3.11"
+      - name: System packages
+        run: |
+          PKGS="ffmpeg libcairo2-dev libpango1.0-dev pkg-config libsndfile1"
+          MISSING=$(for p in $PKGS; do dpkg-query -W -f='${Status}' $p 2>/dev/null | grep -q "install ok installed" || echo $p; done)
+          if [ -n "$MISSING" ]; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends $MISSING; fi
+      - name: Restore Python environment
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: reels-venv-ubuntu2404-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('requirements.txt') }}-v1
+      - name: Install Python dependencies
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+      - run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Render
+        env:
+          QID: ${{ steps.check.outputs.qid }}
+        run: |
+          for step in validate assets narrate render merge verify frames; do
+            python -m reels.pipeline $step "storyboards/$QID.json" --no-queue
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-post-${{ steps.check.outputs.qid }}
+          path: |
+            build/${{ steps.check.outputs.qid }}/final.mp4
+            build/${{ steps.check.outputs.qid }}/contact_sheet.png
+          retention-days: 7
+      - name: Send to Make (not recorded)
+        id: send
+        env:
+          QID: ${{ steps.check.outputs.qid }}
+          MAKE_PUBLISH_WEBHOOK_URL: ${{ secrets.MAKE_PUBLISH_WEBHOOK_URL }}
+        run: |
+          TAG="test-$QID-$GITHUB_RUN_ID"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          python -m reels.handoff package "build/$QID"
+          cp "build/$QID/final.mp4" "build/$QID/$QID.mp4"
+          gh release create "$TAG" "build/$QID/$QID.mp4" --title "Test $QID" --notes "Temporary test post video." --target main
+          VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$QID.mp4"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from reels.handoff import notify
+          qid = os.environ["QID"]
+          url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/test-{qid}-{os.environ['GITHUB_RUN_ID']}/{qid}.mp4"
+          r = notify(Path("build") / qid, url, push=False, record=False)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"status={r['status']}\nvideo_id={r.get('video_id', '')}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(f"- Test post {qid}: Make said {r['status']} {r.get('video_id', '')}\n")
+          PY
+      - name: Remove the temporary video
+        if: always() && steps.send.outputs.tag != ''
+        env:
+          TAG: ${{ steps.send.outputs.tag }}
+          STATUS: ${{ steps.send.outputs.status }}
+        run: |
+          # If Make did not confirm, give it time to download before removing (its filter drops requests
+          # older than 15 minutes anyway).
+          if [ "$STATUS" != "published" ]; then sleep 900; fi
+          gh release delete "$TAG" --yes --cleanup-tag

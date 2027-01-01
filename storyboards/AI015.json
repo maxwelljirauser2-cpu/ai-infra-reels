@@ -61,7 +61,7 @@
     {
       "id": "outro",
       "type": "outro",
-      "narration": "One point a day adds up. Follow PowerShell Academy to keep learning."
+      "narration": "Follow PowerShell Academy to keep learning."
     }
   ],
   "facebook": {
@@ -70,8 +70,7 @@
       "#PowerShellAcademy",
       "#AIForInfra",
       "#MachineLearning",
-      "#DevOps",
-      "#SysAdmin"
+      "#DevOps"
     ]
   }
 }

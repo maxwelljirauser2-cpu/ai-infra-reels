@@ -116,6 +116,31 @@ def resolve_beats(scene: dict, words: list, speech_start: float, speech_end: flo
     return [speech_start + span * i / len(sync) for i in range(len(sync))]
 
 
+def caption_words(original: str, spoken: list, speech_start: float, speech_end: float) -> list:
+    """Words as written in the storyboard (for on-screen subtitles), timed from the spoken words.
+    The voice may be given respellings ('PowerShell' -> 'Power Shell', 'GPU' -> 'G P U'), so each written
+    word takes as many spoken words as its spoken form has. If the counts do not line up (another TTS
+    tokenization), times are spread over the speech in proportion to word length."""
+    written = unicodedata.normalize("NFC", original).split()
+    if not written:
+        return []
+    counts = [max(1, len(apply_lexicon(w).split())) for w in written]
+    if spoken and sum(counts) == len(spoken):
+        out, i = [], 0
+        for w, c in zip(written, counts):
+            seg = spoken[i:i + c]
+            i += c
+            out.append({"text": w, "start": seg[0]["start"], "end": seg[-1]["end"]})
+        return out
+    total = sum(len(w) for w in written)
+    out, t = [], speech_start
+    for w in written:
+        d = (speech_end - speech_start) * len(w) / total
+        out.append({"text": w, "start": t, "end": t + d})
+        t += d
+    return out
+
+
 def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
     cfg = load_config()
     out_dir = Path(out_dir)
@@ -170,6 +195,9 @@ def build_narration(storyboard: dict, out_dir: Path, log=print) -> list:
             "start": round(cursor, 4), "speech_start": round(speech_start, 4),
             "speech_end": round(speech_end, 4), "end": round(cursor + dur, 4), "duration": round(dur, 4),
             "words": [{"text": w["text"], "start": round(w["start"], 4), "end": round(w["end"], 4)} for w in words_abs],
+            "captions": [{"text": w["text"], "start": round(w["start"], 4), "end": round(w["end"], 4)}
+                         for w in caption_words(scene["narration"], words_abs, speech_start,
+                                                speech_start + len(speech) / SR)],
             "beats": [round(b, 4) for b in resolve_beats(scene, words_abs, speech_start, speech_end)],
             "audio_file": f"audio/scene_{n:03d}.wav",
         })

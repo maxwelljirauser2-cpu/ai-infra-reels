@@ -33,6 +33,11 @@ BG, PANEL, PANEL2, BORDER = P_["bg"], P_["panel"], P_["panel2"], P_["border"]
 TEXT, MUTED = P_["text"], P_["muted"]
 CYAN, YELLOW, GREEN, CORAL, PURPLE, ORANGE = P_["cyan"], P_["yellow"], P_["green"], P_["coral"], P_["purple"], P_["orange"]
 FPS = config.frame_rate
+# Subtitles sit in a band at about 74% of the height: above the caption / buttons that Facebook Reels and
+# YouTube Shorts draw over the bottom of the video. Lesson content stays above that band.
+SUB_Y = -3.95
+CONTENT_BOTTOM = -3.0
+SUB_MAX_CHARS = 22
 
 for _f in CFG["font"]["files"]:
     manimpango.register_font(str(ROOT / _f))
@@ -204,6 +209,7 @@ class ReelVideo(Scene):
         self.add(ImageMobject(str(bg)).set_height(16).set_z_index(-30))
         self.build_particles()
         self.build_brand()
+        self.build_captions()
         print(f"ReelVideo: {self.sb['queue_id']} {self.sb['title']} | {len(self.sb['scenes'])} scenes", flush=True)
         for s in self.sb["scenes"]:
             tl = self.tl[s["id"]]
@@ -324,7 +330,7 @@ class ReelVideo(Scene):
             self.remove(*mobs)
         self.content = []
 
-    def fit_in(self, group, top=4.35, bottom=-4.45, cx=0.0):
+    def fit_in(self, group, top=4.35, bottom=CONTENT_BOTTOM, cx=0.0):
         """Scale a group down if it is too tall, then centre it vertically in the safe area."""
         avail = top - bottom
         if group.height > avail:
@@ -350,6 +356,97 @@ class ReelVideo(Scene):
             self.ambient(c, "rise", speed=self.rng.uniform(0.15, 0.5))
             self.add(c)
 
+    # ------------------------------------------------------------------------------ subtitles
+    @staticmethod
+    def caption_chunks(words: list, scene_end: float, max_chars: int = SUB_MAX_CHARS, max_words: int = 4) -> list:
+        """Group timed words into short subtitle lines: at most max_words words / max_chars characters,
+        breaking after punctuation. Each chunk stays up until the next one starts (or shortly after its
+        last word). Returns [{"words": [...], "start", "end"}]."""
+        chunks, cur = [], []
+        for w in words:
+            if cur and len(" ".join(x["text"] for x in cur + [w])) > max_chars:
+                chunks.append(cur)
+                cur = []
+            cur.append(w)
+            if len(cur) >= max_words or w["text"][-1:] in ",.?!:;":
+                chunks.append(cur)
+                cur = []
+        if cur:
+            chunks.append(cur)
+        out = []
+        for i, c in enumerate(chunks):
+            nxt = chunks[i + 1][0]["start"] if i + 1 < len(chunks) else min(scene_end, c[-1]["end"] + 0.35)
+            out.append({"words": c, "start": c[0]["start"], "end": max(nxt, c[-1]["end"])})
+        return out
+
+    def build_captions(self):
+        """Burned-in subtitles for viewers who scroll with the sound off (not on the outro)."""
+        self._caps, self._cap_i, self._cap_shown = [], 0, None
+        for s in self.sb["scenes"]:
+            tl = self.tl[s["id"]]
+            if s["type"] == "outro" or not tl.get("captions"):
+                continue
+            for ch in self.caption_chunks(tl["captions"], tl["end"]):
+                shown = [w["text"] for w in ch["words"]]
+                shown[-1] = shown[-1].rstrip(",.;:")           # no trailing comma / full stop on screen
+                text = " ".join(shown)
+                t = Text(text, font=FONT["b"], font_size=54, color=TEXT, disable_ligatures=True)
+                if t.width > 7.8:
+                    t.scale_to_fit_width(7.8)
+                # glyph ranges per word, for the yellow "now speaking" word (only if glyphs map 1:1)
+                # (depending on the Manim version, spaces are or are not glyphs of their own)
+                ranges = None
+                for gap in (0, 1):
+                    rr, k = [], 0
+                    for w in shown:
+                        rr.append((k, k + len(w)))
+                        k += len(w) + gap
+                    if k - gap == len(t.submobjects):
+                        ranges = rr
+                        break
+                bg = RoundedRectangle(width=t.width + 0.7, height=t.height + 0.42, corner_radius=0.22,
+                                      fill_color="#050b17", fill_opacity=0.78, stroke_width=0)
+                g = VGroup(bg, t).move_to([0, SUB_Y, 0])
+                self._caps.append({"start": ch["start"], "end": ch["end"], "g": g, "t": t, "ranges": ranges,
+                                   "times": [(w["start"], w["end"]) for w in ch["words"]], "hl": None})
+        # Every line stays in the scene for the whole video and only its opacity changes. (Swapping lines in
+        # and out does not work: during an animation Manim draws a fixed list of objects, so old lines linger.)
+        for c in self._caps:
+            self._show_caption(c, False)
+        self._cap_box = VGroup(*[c["g"] for c in self._caps]).set_z_index(80)
+        self._cap_box.add_updater(lambda m, dt: self._update_caption())
+        self.add(self._cap_box)
+
+    @staticmethod
+    def _show_caption(c, on: bool):
+        bg, t = c["g"][0], c["g"][1]
+        bg.set_fill(opacity=0.78 if on else 0.0)
+        t.set_opacity(1.0 if on else 0.0)
+
+    def _update_caption(self):
+        t = self._clock
+        while self._cap_i < len(self._caps) and t >= self._caps[self._cap_i]["end"]:
+            self._cap_i += 1
+        cur = None
+        if self._cap_i < len(self._caps) and self._caps[self._cap_i]["start"] - 0.05 <= t:
+            cur = self._caps[self._cap_i]
+        if cur is not self._cap_shown:
+            if self._cap_shown:
+                self._show_caption(self._cap_shown, False)
+            if cur:
+                self._show_caption(cur, True)
+            self._cap_shown = cur
+        if cur and cur["ranges"]:
+            k = 0
+            for i, (a, b) in enumerate(cur["times"]):
+                if t >= a - 0.03:
+                    k = i
+            if k != cur["hl"]:
+                cur["t"].set_color(TEXT)
+                lo, hi = cur["ranges"][k]
+                VGroup(*cur["t"].submobjects[lo:hi]).set_color(YELLOW)
+                cur["hl"] = k
+
     # ================================================================================= components
     def c_hook(self, s, tl):
         self.clear_content()
@@ -360,12 +457,13 @@ class ReelVideo(Scene):
         title = self.T(s["title"], 80, TEXT, max_w=7.4)
         sub = self.T(s["subtitle"], 44, MUTED, "r", max_w=7.2) if s.get("subtitle") else None
         grp = VGroup(tag, badge, title, *([sub] if sub else [])).arrange(DOWN, buff=0.55)
-        self.fit_in(grp, 4.2, -4.3)
+        self.fit_in(grp, 4.2, CONTENT_BOTTOM)
         self.add_content(grp)
-        self.P(FadeIn(tag, shift=DOWN * 0.2), rt=0.35)
-        self.P(FadeIn(badge, scale=0.6, rate_func=ease_back), rt=0.6)
+        # The first frame already shows the lesson label and title (the first second decides the swipe,
+        # and it is the frame platforms show before playback starts). Only the icon animates in.
+        self.add(tag, title)
+        self.P(FadeIn(badge, scale=0.6, rate_func=ease_back), rt=0.5)
         self.ambient(badge, "pulse", amp=0.03, freq=2.4, ph=0)
-        self.P(FadeIn(title, shift=UP * 0.3), rt=0.5)
         if sub:
             self.wait_until(tl["speech_start"] + (tl["speech_end"] - tl["speech_start"]) * 0.45)
             self.P(FadeIn(sub, shift=UP * 0.2), rt=0.5)

@@ -62,7 +62,7 @@
     {
       "id": "outro",
       "type": "outro",
-      "narration": "Follow PowerShell Academy for a new AI lesson every day."
+      "narration": "Follow PowerShell Academy for more."
     }
   ],
   "facebook": {
@@ -71,8 +71,7 @@
       "#PowerShellAcademy",
       "#AIForInfra",
       "#MachineLearning",
-      "#DevOps",
-      "#SysAdmin"
+      "#DevOps"
     ]
   }
 }

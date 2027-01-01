@@ -2,11 +2,12 @@
 import hashlib
 import unicodedata
 
+# Short sign-offs (about 2 seconds): viewers swipe away during long brand cards, which hurts retention.
 OUTRO = [
-    "Follow PowerShell Academy for a new AI lesson every day.",
-    "That is one small step. Follow PowerShell Academy for the next one.",
-    "Want more? Follow PowerShell Academy, and find us at PowerShell Academy dot com.",
-    "One point a day adds up. Follow PowerShell Academy to keep learning.",
+    "Follow PowerShell Academy for more.",
+    "Follow PowerShell Academy for the next lesson.",
+    "More tomorrow. Follow PowerShell Academy.",
+    "Follow PowerShell Academy to keep learning.",
 ]
 TAGS = {
     "ai_basics": "#AIBasics", "machine_learning": "#MachineLearning", "generative_ai": "#GenerativeAI",
@@ -127,7 +128,8 @@ def build_storyboard(n, category, title, objective, scenes, caption, quiz=False,
         ids.add(sid)
         out.append({"id": sid, **sc})
     out.append({"id": "outro", "type": "outro", "narration": OUTRO[n % len(OUTRO)]})
-    tags = ["#PowerShellAcademy", "#AIForInfra", TAGS[category], "#DevOps", "#SysAdmin", *extra_tags]
+    # A few sharp hashtags work better than many (YouTube shows the first three above the title).
+    tags = ["#PowerShellAcademy", "#AIForInfra", TAGS[category], "#DevOps", *extra_tags]
     return {
         "schema_version": "1.0", "queue_id": f"AI{n:03d}", "category": category,
         "template": "quiz_lesson" if quiz else "concept_lesson", "episode": n, "topic": title, "title": title,
