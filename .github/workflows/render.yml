@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       storyboard:
-        description: "Queue id or storyboard file, e.g. AI001 or storyboards/AI001_alphabet_amma.json"
+        description: "Queue id or storyboard file, e.g. AI001 or storyboards/AI001.json"
         required: true
       publish:
         description: "Publish to Facebook (also requires repo variable REELS_PUBLISH_ENABLED=true)"
@@ -57,14 +57,14 @@ jobs:
       - name: Resolve storyboard and queue id
         id: meta
         run: |
-          # Accept "AI001", "AI001_alphabet_amma.json" or "storyboards/AI001_alphabet_amma.json" (spaces ignored).
+          # Accept "AI001", "AI001.json" or "storyboards/AI001.json" (spaces ignored).
           SB="$(echo "$STORYBOARD" | xargs)"
           if [ ! -f "$SB" ] && [ -f "storyboards/$SB" ]; then SB="storyboards/$SB"; fi
           if [ ! -f "$SB" ] && [[ "$SB" =~ ^AI[0-9]{3}$ ]]; then
             MATCHES=(storyboards/${SB}_*.json storyboards/${SB}.json)
             for m in "${MATCHES[@]}"; do [ -f "$m" ] && SB="$m" && break; done
           fi
-          test -f "$SB" || { echo "Storyboard not found: '$STORYBOARD'. Use e.g. AI001 or storyboards/AI001_alphabet_amma.json"; ls storyboards; exit 1; }
+          test -f "$SB" || { echo "Storyboard not found: '$STORYBOARD'. Use e.g. AI001 or storyboards/AI001.json"; ls storyboards; exit 1; }
           echo "SB_PATH=$SB" >> "$GITHUB_ENV"
           echo "Using storyboard: $SB"
           QID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8'))['queue_id'])" "$SB")
@@ -112,7 +112,7 @@ jobs:
       - name: Activate venv
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
 
-            - name: Validate storyboard
+      - name: Validate storyboard
         run: python -m reels.pipeline validate "$SB_PATH" $([ "$USE_QUEUE" = "true" ] || echo --no-queue)
 
       - name: Reserve queue entry (pending -> processing)
