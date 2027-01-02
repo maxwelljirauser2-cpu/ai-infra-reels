@@ -54,8 +54,34 @@ def rgb(h):
 
 
 # ----------------------------------------------------------------------------------- background
-def make_background(path: Path):
-    """Dark navy gradient, two soft glows and a faint grid. 1080x1920."""
+def variation(queue_id: str) -> dict:
+    """Small per-video differences (background, accent, hook layout, transitions, outro line) so the
+    daily reels are not visual copies of each other. Seeded by the queue id: a lesson always renders
+    the same way. Brand pill, subtitles, fonts and text colours stay constant."""
+    # Rotations by lesson number: each step size is coprime with its list length, so two consecutive
+    # lessons never share an element. The full combination repeats only after 60 lessons.
+    glows = [(CYAN, PURPLE), (PURPLE, CYAN), (GREEN, CYAN), (CYAN, ORANGE), (PURPLE, CORAL), (GREEN, PURPLE)]
+    pos = ["tr_bl", "tl_br", "top_bottom", "right_left"]
+    grids = ["square90", "square120", "dots", "none"]
+    accents = [CYAN, GREEN, ORANGE, PURPLE, CORAL]
+    motions = ["up", "left", "right", "zoom"]
+    lines = ["A new AI lesson every day", "One small AI lesson a day", "AI, one step at a time", "Learn AI in small steps"]
+    digits = "".join(ch for ch in queue_id if ch.isdigit())
+    n = int(digits) if digits else random.Random(queue_id).randrange(1000)
+    return {
+        "glow": glows[n % 6],
+        "glow_pos": pos[n % 4],
+        "grid": grids[(3 * n) % 4],
+        "accent": accents[(2 * n) % 5],
+        "hook_layout": ["icon_top", "title_top"][n % 2],
+        "motion": motions[(3 * n + 1) % 4],
+        "outro_line": lines[(n + 1) % 4],
+    }
+
+
+def make_background(path: Path, var: dict | None = None):
+    """Dark navy gradient, two soft glows and a faint grid (style varies per video). 1080x1920."""
+    var = var or {"glow": (CYAN, PURPLE), "glow_pos": "tr_bl", "grid": "square90"}
     w, h = 1080, 1920
     t = np.linspace(0, 1, h)[:, None, None]
     a, b = np.array(rgb(P_["bg2"]), float), np.array(rgb(P_["bg"]), float)
@@ -63,15 +89,27 @@ def make_background(path: Path):
     im = Image.fromarray(arr, "RGB").convert("RGBA")
     glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(glow)
-    d.ellipse([w - 520, 40, w + 260, 820], fill=rgb(CYAN) + (46,))
-    d.ellipse([-320, h - 900, 420, h - 160], fill=rgb(PURPLE) + (40,))
+    boxes = {
+        "tr_bl": ([w - 520, 40, w + 260, 820], [-320, h - 900, 420, h - 160]),
+        "tl_br": ([-260, 40, 520, 820], [w - 420, h - 900, w + 320, h - 160]),
+        "top_bottom": ([140, -260, 940, 520], [140, h - 620, 940, h + 160]),
+        "right_left": ([w - 460, 560, w + 300, 1320], [-300, 160, 460, 920]),
+    }[var["glow_pos"]]
+    d.ellipse(boxes[0], fill=rgb(var["glow"][0]) + (46,))
+    d.ellipse(boxes[1], fill=rgb(var["glow"][1]) + (40,))
     im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(150)))
     grid = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     g = ImageDraw.Draw(grid)
-    for x in range(0, w, 90):
-        g.line([(x, 0), (x, h)], fill=(255, 255, 255, 9), width=2)
-    for y in range(0, h, 90):
-        g.line([(0, y), (w, y)], fill=(255, 255, 255, 9), width=2)
+    if var["grid"] in ("square90", "square120"):
+        step = 90 if var["grid"] == "square90" else 120
+        for x in range(0, w, step):
+            g.line([(x, 0), (x, h)], fill=(255, 255, 255, 9), width=2)
+        for y in range(0, h, step):
+            g.line([(0, y), (w, y)], fill=(255, 255, 255, 9), width=2)
+    elif var["grid"] == "dots":
+        for x in range(45, w, 90):
+            for y in range(45, h, 90):
+                g.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, 255, 255, 22))
     Image.alpha_composite(im, grid).convert("RGB").save(path)
 
 
@@ -200,12 +238,19 @@ class ReelVideo(Scene):
         self.content: list = []
         self.cur_end = 0.0
         self.rng = random.Random(self.sb["queue_id"])
+        self.var = variation(self.sb["queue_id"])
+        m = self.var["motion"]
+        # entrance offset for staged reveals and the matching exit when a scene clears
+        self.enter = {"up": UP * 0.25, "left": LEFT * 0.35, "right": RIGHT * 0.35, "zoom": ORIGIN}[m]
+        self.exit_shift = {"up": UP * 0.2, "left": LEFT * 0.3, "right": RIGHT * 0.3, "zoom": ORIGIN}[m]
+        self.exit_scale = 0.92 if m == "zoom" else 1.0
+        print(f"Variation: {self.var}", flush=True)
 
     # ------------------------------------------------------------------------------ main loop
     def construct(self):
         self.add_updater(self._tick)
         bg = self.build / "bg.png"
-        make_background(bg)
+        make_background(bg, self.var)
         self.add(ImageMobject(str(bg)).set_height(16).set_z_index(-30))
         self.build_particles()
         self.build_brand()
@@ -245,9 +290,10 @@ class ReelVideo(Scene):
         e = max(e, s)
         return [s] if n == 1 else [s + (e - s) * i / (n - 1) for i in range(n)]
 
-    def reveal(self, mob, at, rt=0.45, shift=UP * 0.25):
+    def reveal(self, mob, at, rt=0.45, shift=None):
         self.wait_until(at - 0.05)
-        self.P(FadeIn(mob, shift=shift, scale=0.97), rt=rt, rate=smooth)
+        shift = self.enter if shift is None else shift
+        self.P(FadeIn(mob, shift=shift, scale=0.92 if self.var["motion"] == "zoom" else 0.97), rt=rt, rate=smooth)
 
     # ------------------------------------------------------------------------------ ambient
     def ambient(self, mob, kind, **kw):
@@ -324,7 +370,7 @@ class ReelVideo(Scene):
     def clear_content(self, rt=0.28):
         mobs = [m for m in self.content]
         if mobs:
-            self.play(*[FadeOut(m) for m in mobs], run_time=rt)
+            self.play(*[FadeOut(m, shift=self.exit_shift, scale=self.exit_scale) for m in mobs], run_time=rt)
             gone = {id(x) for m in mobs for x in m.get_family()}
             self._amb = [a for a in self._amb if id(a["m"]) not in gone]
             self.remove(*mobs)
@@ -450,13 +496,15 @@ class ReelVideo(Scene):
     # ================================================================================= components
     def c_hook(self, s, tl):
         self.clear_content()
-        tag = self.pill(f"LESSON {self.sb['episode']}", CYAN, 30)
-        ring = Circle(radius=1.45, fill_color=PANEL, fill_opacity=1, stroke_color=CYAN, stroke_width=5)
-        ic = icon(s.get("icon", "brain"), 1.9, CYAN, PANEL).move_to(ring)
+        acc = self.var["accent"]
+        tag = self.pill(f"LESSON {self.sb['episode']}", acc, 30)
+        ring = Circle(radius=1.45, fill_color=PANEL, fill_opacity=1, stroke_color=acc, stroke_width=5)
+        ic = icon(s.get("icon", "brain"), 1.9, acc, PANEL).move_to(ring)
         badge = VGroup(ring, ic)
         title = self.T(s["title"], 80, TEXT, max_w=7.4)
         sub = self.T(s["subtitle"], 44, MUTED, "r", max_w=7.2) if s.get("subtitle") else None
-        grp = VGroup(tag, badge, title, *([sub] if sub else [])).arrange(DOWN, buff=0.55)
+        order = [tag, badge, title] if self.var["hook_layout"] == "icon_top" else [tag, title, badge]
+        grp = VGroup(*order, *([sub] if sub else [])).arrange(DOWN, buff=0.55)
         self.fit_in(grp, 4.2, CONTENT_BOTTOM)
         self.add_content(grp)
         # The first frame already shows the lesson label and title (the first second decides the swipe,
@@ -564,7 +612,7 @@ class ReelVideo(Scene):
         times = self.beats(tl, n, span=0.92)
         for i, (c, t) in enumerate(zip(cards, times)):
             self.wait_until(t - 0.05)
-            anims = [FadeIn(c, shift=UP * 0.25, scale=0.97)]
+            anims = [FadeIn(c, shift=self.enter, scale=0.97)]
             if i > 0:
                 anims.append(Create(arrows[i - 1]))
             self.P(*anims, rt=0.45, rate=smooth)
@@ -760,7 +808,7 @@ class ReelVideo(Scene):
         logo = VGroup(pc, ps)
         name = self.T(brand["name"], 76, TEXT, max_w=7.4, wrap=False)
         tag = self.T(brand["series"], 42, MUTED, "r", max_w=7.2)
-        msg = self.T(s.get("message", "A new AI lesson every day"), 46, YELLOW, max_w=7.2)
+        msg = self.T(s.get("message", self.var["outro_line"]), 46, YELLOW, max_w=7.2)
         web = self.pill(brand["website"], CYAN, 38)
         grp = VGroup(logo, name, tag, msg, web).arrange(DOWN, buff=0.5)
         self.fit_in(grp)
