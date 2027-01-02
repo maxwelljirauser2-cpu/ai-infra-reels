@@ -72,7 +72,7 @@ def make_music(seconds: float, lesson_number: int) -> np.ndarray:
     mode, prog = PROGRESSIONS[n % len(PROGRESSIONS)]
     root = ROOTS[(n * 5) % len(ROOTS)]
     chord_len = [4.0, 4.5, 3.6][n % 3]
-    plucks = n % 2 == 0
+    plucks = True
     rng = np.random.default_rng(1000 + n)
     total = int((seconds + 0.5) * SR)
     t = np.arange(total) / SR
@@ -90,15 +90,15 @@ def make_music(seconds: float, lesson_number: int) -> np.ndarray:
         env = np.minimum(1.0, np.minimum(seg_t / fade, (dur - seg_t) / fade))
         env = 0.5 - 0.5 * np.cos(np.pi * np.clip(env, 0, 1))
         for j, m in enumerate(notes):
-            f = _hz(m - (12 if j == 0 else 0))          # root an octave lower for warmth
+            f = _hz(m)                                  # mid register: audible on phone / laptop speakers
             for side, cents in ((0, -6.0), (1, 6.0)):   # detune left/right for width
                 ff = f * 2 ** (cents / 1200)
                 ph = rng.uniform(0, 2 * np.pi)
                 w = np.sin(2 * np.pi * ff * seg_t + ph) + 0.18 * np.sin(4 * np.pi * ff * seg_t + ph)
                 out[ia:ib, side] += 0.16 * env * w
         # sub bass on the chord root
-        fb = _hz(notes[0] - 24)
-        out[ia:ib, :] += (0.22 * env * np.sin(2 * np.pi * fb * seg_t))[:, None]
+        fb = _hz(notes[0] - 12)
+        out[ia:ib, :] += (0.08 * env * np.sin(2 * np.pi * fb * seg_t))[:, None]
         start += chord_len
         i += 1
 
@@ -117,12 +117,12 @@ def make_music(seconds: float, lesson_number: int) -> np.ndarray:
             pt = np.arange(ln) / SR
             w = (np.sin(2 * np.pi * _hz(m) * pt) + 0.3 * np.sin(2 * np.pi * 2 * _hz(m) * pt)) * np.exp(-pt * 3.2)
             pan = 0.5 + 0.3 * np.sin(k)
-            out[ia:ia + ln, 0] += 0.07 * (1 - pan) * w
-            out[ia:ia + ln, 1] += 0.07 * pan * w
+            out[ia:ia + ln, 0] += 0.12 * (1 - pan) * w
+            out[ia:ia + ln, 1] += 0.12 * pan * w
             k += 1
             tt += step * (2 if k % 3 == 0 else 1)
 
-    out = _lowpass(out, 1500.0)
+    out = _lowpass(out, 2200.0)
     out = _reverb(out, rng)
     # trim to length, then fade in / out (so the very end is silent)
     out = out[: int(seconds * SR)]

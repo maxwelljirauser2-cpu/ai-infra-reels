@@ -90,7 +90,7 @@ def step_merge(sb, out):
         # (sidechain), then mixed and limited. The voice level and clarity stay the same as without music.
         graph = (f"[1:a]{MASTER_FILTER},aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[v][sc];"
                  f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,loudnorm=I={lufs}:TP=-9:LRA=11[m0];"
-                 "[m0][sc]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=450:makeup=1[m];"
+                 "[m0][sc]sidechaincompress=threshold=0.06:ratio=2.5:attack=40:release=400:makeup=1[m];"
                  "[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.9:level=false,apad[a]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio), "-i", str(music),
                "-filter_complex", graph, "-map", "0:v:0", "-map", "[a]", *vcodec,
