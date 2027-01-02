@@ -72,5 +72,10 @@
   "publishing": {
     "mode": "make",
     "note": "Publishing goes through Make.com. Switch on with repository variable REELS_PUBLISH_ENABLED=true."
+  },
+  "music": {
+    "enabled": false,
+    "lufs": -32,
+    "note": "Original music synthesized by reels/music.py (no licences). lufs = music loudness before ducking; the voice is at -14. Override per run with env REELS_MUSIC=1/0."
   }
 }

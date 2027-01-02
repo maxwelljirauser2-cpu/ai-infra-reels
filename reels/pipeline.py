@@ -79,12 +79,30 @@ def step_merge(sb, out):
     vdur = float(info["format"]["duration"])
     copy = vs["codec_name"] == "h264" and vs.get("pix_fmt") == "yuv420p"
     vcodec = ["-c:v", "copy"] if copy else ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p"]
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio),
-           "-map", "0:v:0", "-map", "1:a:0", *vcodec,
-           "-af", MASTER_FILTER + ",apad", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
-           "-t", f"{vdur:.3f}", "-movflags", "+faststart", str(out / FINAL)]
+    mcfg = load_config().get("music", {})
+    env = os.environ.get("REELS_MUSIC", "").strip().lower()
+    with_music = env in ("1", "true", "on") if env else bool(mcfg.get("enabled", False))
+    if with_music:
+        from .music import write_music
+        music = write_music(out / "music.wav", vdur, sb["queue_id"])
+        lufs = float(mcfg.get("lufs", -32))
+        # voice mastered as before; music normalized far below it, ducked further while the voice speaks
+        # (sidechain), then mixed and limited. The voice level and clarity stay the same as without music.
+        graph = (f"[1:a]{MASTER_FILTER},aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[v][sc];"
+                 f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,loudnorm=I={lufs}:TP=-9:LRA=11[m0];"
+                 "[m0][sc]sidechaincompress=threshold=0.02:ratio=4:attack=30:release=450:makeup=1[m];"
+                 "[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.9:level=false,apad[a]")
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio), "-i", str(music),
+               "-filter_complex", graph, "-map", "0:v:0", "-map", "[a]", *vcodec,
+               "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+               "-t", f"{vdur:.3f}", "-movflags", "+faststart", str(out / FINAL)]
+    else:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio),
+               "-map", "0:v:0", "-map", "1:a:0", *vcodec,
+               "-af", MASTER_FILTER + ",apad", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+               "-t", f"{vdur:.3f}", "-movflags", "+faststart", str(out / FINAL)]
     subprocess.run(cmd, check=True)
-    print(f"Merged ({'stream copy' if copy else 're-encode'}): {out / FINAL}")
+    print(f"Merged ({'stream copy' if copy else 're-encode'}{', with music' if with_music else ''}): {out / FINAL}")
 
 
 def step_verify(sb, out) -> dict:
