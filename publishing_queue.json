@@ -60,7 +60,7 @@
       "topic_en": "AI, ML and Deep Learning",
       "template": "concept_lesson",
       "dedupe_key": "d80d36fc0653",
-      "status": "verification_pending",
+      "status": "published",
       "content_approved_at": "2026-12-31T16:30:00Z",
       "content_approved_by": "owner (lesson editor review)",
       "processing_started_at": "2027-01-02T03:15:23.449434+00:00",
@@ -84,11 +84,20 @@
           "from": "rendered",
           "to": "verification_pending",
           "run": "53240610019"
+        },
+        {
+          "at": "2027-01-02T03:17:19.909410+00:00",
+          "from": "verification_pending",
+          "to": "published",
+          "run": "53240610019"
         }
       ],
-      "updated_at": "2027-01-02T03:16:38.580841+00:00",
+      "updated_at": "2027-01-02T03:17:19.909410+00:00",
       "rendered_at": "2027-01-02T03:16:31.922744+00:00",
-      "verification_pending_at": "2027-01-02T03:16:38.580841+00:00"
+      "verification_pending_at": "2027-01-02T03:16:38.580841+00:00",
+      "facebook_video_id": "1523664563039859",
+      "facebook_reel_url": "https://www.facebook.com/reel/1523664563039859",
+      "published_at": "2027-01-02T03:17:19.909410+00:00"
     },
     {
       "id": "AI003",
